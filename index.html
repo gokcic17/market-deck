@@ -1,0 +1,3717 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Market Deep Study Deck</title>
+<style>
+  :root {
+    --bg-body: #f4f6f9;
+    --bg-card: #ffffff;
+    --bg-sub: #f8fafc;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --primary: #1d4ed8;
+    --primary-light: #eff6ff;
+    --primary-border: #bfdbfe;
+    --primary-shadow: rgba(29, 78, 216, 0.25);
+    --accent: #0f766e;
+    --accent-light: #f0fdfa;
+    --accent-border: #ccfbf1;
+    --warn: #b45309;
+    --warn-light: #fffbeb;
+    --warn-border: #fde68a;
+    --border: #e2e8f0;
+    --shadow: 0 2px 10px rgba(30, 41, 59, 0.05);
+    --radius: 14px;
+    --kw-bg: #fef3c7;
+    --kw-text: #92400e;
+    --kw-border: #f59e0b;
+    --person-bg: #e0f2fe;
+    --person-text: #075985;
+    --person-border: #0284c7;
+    --org-bg: #f3e8ff;
+    --org-text: #6b21a8;
+    --org-border: #9333ea;
+    --win-bg: #dcfce7;
+    --win-text: #166534;
+    --lose-bg: #fee2e2;
+    --lose-text: #991b1b;
+    --gossip-accent: #be185d;
+    --gossip-soft: #fdf2f8;
+    --clip-gold: #d97706;
+    --clip-bg: #fef3c7;
+    --base-font: 15px;
+  }
+
+  [data-theme="emerald"] {
+    --bg-body: #f4f7f5;
+    --bg-card: #ffffff;
+    --bg-sub: #f6f9f7;
+    --text-main: #14261c;
+    --text-muted: #5c7065;
+    --primary: #0f766e;
+    --primary-light: #f0fdfa;
+    --primary-border: #99f6e4;
+    --primary-shadow: rgba(15, 118, 110, 0.25);
+    --border: #dce5df;
+  }
+
+  [data-theme="amber"] {
+    --bg-body: #faf8f6;
+    --bg-card: #ffffff;
+    --bg-sub: #f8f5f2;
+    --text-main: #1c1917;
+    --text-muted: #78716c;
+    --primary: #ea580c;
+    --primary-light: #fff7ed;
+    --primary-border: #fed7aa;
+    --primary-shadow: rgba(234, 88, 12, 0.25);
+    --border: #e7e5e4;
+  }
+
+  [data-theme="dark"] {
+    --bg-body: #0f1115;
+    --bg-card: #181b20;
+    --bg-sub: #22262e;
+    --text-main: #f1f5f9;
+    --text-muted: #94a3b8;
+    --primary: #3b82f6;
+    --primary-light: rgba(59, 130, 246, 0.15);
+    --primary-border: rgba(59, 130, 246, 0.35);
+    --primary-shadow: rgba(59, 130, 246, 0.3);
+    --accent: #2dd4bf;
+    --accent-light: rgba(45, 212, 191, 0.12);
+    --accent-border: rgba(45, 212, 191, 0.3);
+    --warn: #fbbf24;
+    --warn-light: rgba(251, 191, 36, 0.12);
+    --warn-border: rgba(251, 191, 36, 0.3);
+    --border: #2e3440;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    --kw-bg: #451a03;
+    --kw-text: #fde68a;
+    --kw-border: #d97706;
+    --person-bg: #0c4a6e;
+    --person-text: #bae6fd;
+    --person-border: #38bdf8;
+    --org-bg: #3b0764;
+    --org-text: #e9d5ff;
+    --org-border: #c084fc;
+    --win-bg: #064e3b;
+    --win-text: #a7f3d0;
+    --lose-bg: #7f1d1d;
+    --lose-text: #fecaca;
+    --gossip-accent: #f472b6;
+    --gossip-soft: #500724;
+    --clip-gold: #fbbf24;
+    --clip-bg: #451a03;
+  }
+
+  [data-fontsize="large"] {
+    --base-font: 17.5px;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    padding: 0 0 calc(86px + env(safe-area-inset-bottom)) 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+    background-color: var(--bg-body);
+    color: var(--text-main);
+    font-size: var(--base-font);
+    line-height: 1.68;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .svg-icon {
+    width: 15px;
+    height: 15px;
+    stroke: currentColor;
+    stroke-width: 2;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+  }
+  .svg-icon-lg {
+    width: 18px;
+    height: 18px;
+  }
+
+  /* Header */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--bg-card);
+    border-bottom: 1px solid var(--border);
+    padding: 8px 10px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.03);
+  }
+
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+    gap: 4px;
+    flex-wrap: nowrap;
+    overflow: hidden;
+  }
+
+  .app-title {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .date-badge {
+    font-size: 10.5px;
+    font-weight: 700;
+    background: var(--primary-light);
+    color: var(--primary);
+    border: 1px solid var(--primary-border);
+    padding: 1px 5px;
+    border-radius: 5px;
+    white-space: nowrap;
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 3.5px;
+    flex-shrink: 0;
+  }
+
+  .theme-dots {
+    display: flex;
+    align-items: center;
+    gap: 3.5px;
+    background: var(--bg-sub);
+    padding: 4px 5px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+  .theme-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 1.5px solid transparent;
+    cursor: pointer;
+    padding: 0;
+    transition: transform 0.15s ease;
+    flex-shrink: 0;
+  }
+  .theme-dot.active {
+    transform: scale(1.22);
+    border-color: var(--text-main);
+  }
+
+  .icon-btn {
+    background: var(--bg-sub);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 4px 5.5px;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--text-main);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .icon-btn:active { opacity: 0.75; }
+
+  /* Genre Scroller & Card Topic Scroller */
+  .genre-scroller, .rank-scroller {
+    display: flex;
+    gap: 5px;
+    overflow-x: auto;
+    padding-bottom: 3px;
+    scrollbar-width: none;
+  }
+  .genre-scroller::-webkit-scrollbar, .rank-scroller::-webkit-scrollbar {
+    display: none;
+  }
+  .genre-scroller {
+    margin-bottom: 5px;
+  }
+
+  .genre-chip {
+    flex: 0 0 auto;
+    padding: 3px 9px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: var(--bg-sub);
+    color: var(--text-muted);
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .genre-chip.active {
+    background: var(--text-main);
+    color: var(--bg-card);
+    border-color: var(--text-main);
+  }
+
+  .rank-chip {
+    flex: 0 0 auto;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    color: var(--text-muted);
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+  }
+  .rank-chip.active {
+    background: var(--primary);
+    color: #ffffff;
+    border-color: var(--primary);
+    box-shadow: 0 2px 6px var(--primary-shadow);
+  }
+  .rank-chip .clip-star {
+    color: var(--clip-gold);
+    font-size: 11px;
+  }
+  .rank-chip.active .clip-star {
+    color: #fde047;
+  }
+  .chip-delta {
+    font-size: 10.5px;
+    font-weight: 800;
+    opacity: 0.9;
+  }
+
+  /* Main Container */
+  main {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 12px 14px;
+    touch-action: pan-y;
+  }
+
+  .empty-state-card {
+    background: var(--bg-card);
+    border: 1px dashed var(--primary-border);
+    border-radius: 16px;
+    padding: 36px 20px;
+    text-align: center;
+    margin-top: 20px;
+    box-shadow: var(--shadow);
+  }
+  .empty-icon-wrap {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--primary-light);
+    color: var(--primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+  }
+  .empty-title {
+    font-size: 16px;
+    font-weight: 800;
+    margin: 0 0 8px 0;
+  }
+  .empty-desc {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin: 0 0 20px 0;
+    line-height: 1.6;
+  }
+  .empty-cta-btn {
+    background: var(--primary);
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    padding: 11px 20px;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 3px 10px var(--primary-shadow);
+  }
+
+  .swipe-hint {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+    padding: 0 2px;
+    white-space: nowrap;
+  }
+  .swipe-nav-btn {
+    background: none;
+    border: none;
+    color: var(--primary);
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 2px 6px;
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    white-space: nowrap;
+  }
+  .swipe-nav-btn:disabled {
+    color: var(--border);
+    cursor: default;
+  }
+
+  /* Hero Card & Market Vital Bar */
+  .hero-card {
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    padding: 15px;
+    box-shadow: var(--shadow);
+    margin-bottom: 12px;
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--primary);
+  }
+  .hero-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    gap: 8px;
+    flex-wrap: nowrap;
+  }
+  .hero-meta-left {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    flex: 1;
+  }
+  .card-num-label {
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--primary);
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .cat-badge {
+    font-size: 11px;
+    font-weight: 700;
+    background: var(--bg-sub);
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    padding: 2px 8px;
+    border-radius: 6px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+  }
+  .clip-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--bg-sub);
+    color: var(--text-muted);
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: all 0.15s ease;
+  }
+  .clip-toggle-btn svg {
+    width: 16px;
+    height: 16px;
+    stroke: currentColor;
+    stroke-width: 2.1;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .clip-toggle-btn.clipped {
+    background: var(--clip-bg);
+    color: var(--clip-gold);
+    border-color: var(--clip-gold);
+  }
+  .clip-toggle-btn.clipped svg {
+    fill: currentColor;
+  }
+
+  .hero-title {
+    font-size: calc(var(--base-font) + 2.5px);
+    font-weight: 800;
+    line-height: 1.42;
+    margin: 0 0 10px 0;
+  }
+
+  /* Market Health / Vital Check Grid */
+  .vital-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+    margin-bottom: 10px;
+    background: var(--bg-sub);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 9px 10px;
+  }
+  .vital-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+  }
+  .vital-label {
+    font-size: 10px;
+    font-weight: 800;
+    color: var(--text-muted);
+    letter-spacing: 0.02em;
+  }
+  .vital-val {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--text-main);
+    word-break: break-word;
+  }
+  .vital-pill {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 1px 7px;
+    border-radius: 5px;
+    width: fit-content;
+  }
+  .vital-hot { background: var(--lose-bg); color: var(--lose-text); }
+  .vital-warm { background: var(--kw-bg); color: var(--kw-text); }
+  .vital-normal { background: var(--win-bg); color: var(--win-text); }
+  .vital-cold { background: var(--person-bg); color: var(--person-text); }
+
+  .legend-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+  .hero-summary {
+    font-size: calc(var(--base-font) - 0.5px);
+    margin: 0;
+    background: var(--bg-sub);
+    padding: 10px 12px;
+    border-radius: 10px;
+  }
+  .source-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .source-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 10px;
+    border-radius: 8px;
+    background: var(--primary-light);
+    color: var(--primary);
+    border: 1px solid var(--primary-border);
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  /* 3-Color Highlights */
+  .hl-kw {
+    background: var(--kw-bg);
+    color: var(--kw-text);
+    border-bottom: 1.5px solid var(--kw-border);
+    padding: 0 3px;
+    border-radius: 3px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .hl-person {
+    background: var(--person-bg);
+    color: var(--person-text);
+    border-bottom: 1.5px solid var(--person-border);
+    padding: 0 3px;
+    border-radius: 3px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .hl-org {
+    background: var(--org-bg);
+    color: var(--org-text);
+    border-bottom: 1.5px solid var(--org-border);
+    padding: 0 3px;
+    border-radius: 3px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  /* Section Cards */
+  .section-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 15px;
+    box-shadow: var(--shadow);
+    margin-bottom: 12px;
+  }
+  .section-card.gossip-card {
+    border-top: 3px solid var(--gossip-accent);
+  }
+  .section-card.ideal-card {
+    border-top: 3px solid var(--accent);
+  }
+  .section-card.household-card {
+    border-top: 3px solid var(--primary);
+  }
+  .section-title {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--primary);
+    margin: 0 0 12px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+  }
+  .section-title-left {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .analysis-item {
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed var(--border);
+  }
+  .analysis-item:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+  .analysis-heading {
+    font-size: calc(var(--base-font) - 0.5px);
+    font-weight: 800;
+    margin: 0 0 4px 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .analysis-bullet {
+    width: 6px;
+    height: 6px;
+    border-radius: 2px;
+    background: var(--primary);
+    margin-top: 8px;
+    flex-shrink: 0;
+  }
+  .analysis-text {
+    font-size: calc(var(--base-font) - 1px);
+    margin: 0;
+    padding-left: 12px;
+    white-space: pre-line;
+  }
+
+  .cite-row {
+    margin-top: 5px;
+    padding-left: 12px;
+    font-size: 11.5px;
+    color: var(--text-muted);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .cite-row a {
+    color: var(--primary);
+    font-weight: 600;
+    text-decoration: underline;
+  }
+  .fact-pill {
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: var(--bg-sub);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+  }
+  .rumor-pill {
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: var(--gossip-soft);
+    color: var(--gossip-accent);
+  }
+
+  /* 5W1H / Structured Sub-cards */
+  .sub-card {
+    background: var(--bg-sub);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 11px 12px;
+    margin-bottom: 10px;
+  }
+  .sub-card:last-child { margin-bottom: 0; }
+  .sub-card-head {
+    font-size: calc(var(--base-font) - 1px);
+    font-weight: 800;
+    margin-bottom: 4px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .stance-win { background: var(--win-bg); color: var(--win-text); padding: 1px 7px; border-radius: 5px; font-size: 11px; font-weight: 800; }
+  .stance-lose { background: var(--lose-bg); color: var(--lose-text); padding: 1px 7px; border-radius: 5px; font-size: 11px; font-weight: 800; }
+  .stance-mid { background: var(--kw-bg); color: var(--kw-text); padding: 1px 7px; border-radius: 5px; font-size: 11px; font-weight: 800; }
+
+  .w5h1-tag {
+    display: inline-block;
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: var(--primary-light);
+    color: var(--primary);
+    border: 1px solid var(--primary-border);
+    margin-right: 4px;
+  }
+
+  /* Gap / Reality Check Box */
+  .gap-box {
+    background: var(--bg-sub);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--warn);
+    border-radius: 10px;
+    padding: 11px 12px;
+    margin-bottom: 10px;
+  }
+  .gap-box:last-child { margin-bottom: 0; }
+  .gap-label {
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--warn);
+    margin-bottom: 4px;
+  }
+
+  /* Entity Grid */
+  .entity-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 8px;
+  }
+  .entity-box {
+    background: var(--bg-sub);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px;
+    cursor: pointer;
+  }
+  .entity-box:active { opacity: 0.8; }
+
+  /* Entity Popup Styles */
+  .popup-hero {
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 12px;
+    border: 1px solid var(--border);
+  }
+  .popup-hero.type-person {
+    background: var(--person-bg);
+    border-color: var(--person-border);
+    color: var(--person-text);
+  }
+  .popup-hero.type-org {
+    background: var(--org-bg);
+    border-color: var(--org-border);
+    color: var(--org-text);
+  }
+  .popup-hero.type-kw {
+    background: var(--kw-bg);
+    border-color: var(--kw-border);
+    color: var(--kw-text);
+  }
+  .popup-type-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.75);
+    margin-bottom: 6px;
+  }
+  [data-theme="dark"] .popup-type-badge {
+    background: rgba(0, 0, 0, 0.35);
+  }
+  .popup-entity-name {
+    font-size: 18px;
+    font-weight: 900;
+    margin: 0 0 3px 0;
+    line-height: 1.35;
+  }
+  .popup-entity-sub {
+    font-size: 12.5px;
+    font-weight: 700;
+    opacity: 0.9;
+    margin: 0;
+  }
+  .popup-block {
+    background: var(--bg-sub);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    font-size: 13.5px;
+  }
+  .popup-block.dict-style {
+    border-left: 4px solid var(--kw-border);
+  }
+  .popup-block.org-style {
+    border-left: 4px solid var(--org-border);
+  }
+  .popup-block.rumor-box {
+    background: var(--gossip-soft);
+    border-color: var(--gossip-accent);
+  }
+  .popup-block-label {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--text-muted);
+    margin-bottom: 3px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .popup-block.rumor-box .popup-block-label {
+    color: var(--gossip-accent);
+  }
+  .popup-cite-footer {
+    margin-top: 8px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: var(--bg-sub);
+    border: 1px dashed var(--border);
+    font-size: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .popup-cite-footer a {
+    color: var(--primary);
+    font-weight: 700;
+    text-decoration: underline;
+  }
+
+  /* Connect */
+  .connect-box {
+    background: var(--accent-light);
+    border: 1px solid var(--accent-border);
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 10px;
+  }
+  .connect-box:last-child { margin-bottom: 0; }
+  .connect-title {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--accent);
+    margin: 0 0 6px 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .connect-law {
+    font-size: 13px;
+    font-weight: 700;
+    background: var(--bg-card);
+    padding: 8px 10px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    border-left: 3px solid var(--accent);
+  }
+  .connect-detail {
+    font-size: calc(var(--base-font) - 1px);
+    margin: 0;
+    white-space: pre-line;
+  }
+
+  /* Essay & Quiz */
+  .essay-block {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 12px;
+    background: var(--bg-sub);
+  }
+  .essay-block.main-essay {
+    border-color: var(--primary-border);
+    background: var(--primary-light);
+  }
+  .essay-label {
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 4px;
+  }
+  .essay-prompt {
+    font-size: calc(var(--base-font) - 1px);
+    font-weight: 700;
+    margin: 0 0 10px 0;
+  }
+  .toggle-btn {
+    width: 100%;
+    padding: 8px 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--primary);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .toggle-btn.open {
+    background: var(--primary-light);
+    border-color: var(--primary);
+  }
+  .answer-drawer {
+    display: none;
+    margin-top: 10px;
+    padding: 12px;
+    background: var(--bg-card);
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    font-size: calc(var(--base-font) - 1px);
+    white-space: pre-line;
+  }
+  .answer-drawer.show {
+    display: block;
+    animation: fadeIn 0.18s ease;
+  }
+  .keyword-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 8px 0;
+  }
+  .kw-tag {
+    font-size: 12px;
+    font-weight: 700;
+    background: var(--primary-light);
+    color: var(--primary);
+    border: 1px solid var(--primary-border);
+    padding: 3px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .deep-point-box {
+    background: var(--bg-sub);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    margin-top: 10px;
+  }
+  .deep-point-title {
+    font-size: 13px;
+    font-weight: 800;
+    margin: 0 0 6px 0;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .deep-point-text {
+    font-size: 13px;
+    margin: 0;
+  }
+
+  /* Quiz */
+  .quiz-options {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 8px 0;
+  }
+  .quiz-opt-btn {
+    width: 100%;
+    text-align: left;
+    padding: 9px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    color: var(--text-main);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .quiz-opt-btn.correct {
+    background: var(--win-bg);
+    border-color: #16a34a;
+    color: var(--win-text);
+    font-weight: 800;
+  }
+  .quiz-opt-btn.wrong {
+    background: var(--lose-bg);
+    border-color: #dc2626;
+    color: var(--lose-text);
+  }
+  .quiz-exp {
+    display: none;
+    margin-top: 8px;
+    padding: 10px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 13px;
+  }
+  .quiz-exp.show { display: block; }
+
+  /* Journalism / Field Check */
+  .prep-list {
+    margin: 0;
+    padding-left: 18px;
+    font-size: calc(var(--base-font) - 1px);
+  }
+  .prep-list li { margin-bottom: 5px; }
+  .policy-box {
+    background: var(--primary-light);
+    border: 1px solid var(--primary-border);
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: calc(var(--base-font) - 1px);
+    font-weight: 500;
+  }
+  .q-card {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 10px;
+    background: var(--bg-card);
+  }
+  .q-card.deep {
+    border-left: 4px solid var(--primary);
+  }
+  .q-text {
+    font-size: calc(var(--base-font) - 1px);
+    font-weight: 800;
+    margin: 0 0 8px 0;
+  }
+  .intent-always-box {
+    padding: 8px 10px;
+    background: var(--warn-light);
+    border: 1px solid var(--warn-border);
+    border-radius: 8px;
+    font-size: 12.5px;
+    color: var(--text-main);
+  }
+
+  /* Next Article Bottom CTA */
+  .next-article-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+  }
+
+  /* Forms & Lists */
+  .form-row {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .std-input, .std-select {
+    flex: 1;
+    min-width: 110px;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 13px;
+    background: var(--bg-sub);
+    color: var(--text-main);
+    font-family: inherit;
+  }
+  .std-textarea {
+    width: 100%;
+    min-height: 110px;
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 12px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    background: var(--bg-sub);
+    color: var(--text-main);
+    resize: vertical;
+    margin-bottom: 8px;
+  }
+  .std-btn {
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--bg-sub);
+    color: var(--text-main);
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .std-btn.primary {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .std-btn.danger {
+    color: #dc2626;
+    border-color: #fecaca;
+    background: #fef2f2;
+  }
+  [data-theme="dark"] .std-btn.danger {
+    background: rgba(220, 38, 38, 0.18);
+    border-color: rgba(220, 38, 38, 0.4);
+    color: #fca5a5;
+  }
+  .std-btn.confirm-armed {
+    background: #dc2626 !important;
+    color: #ffffff !important;
+    border-color: #dc2626 !important;
+  }
+  .lookup-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg-sub);
+    margin-bottom: 8px;
+  }
+  .lookup-link {
+    flex: 1;
+    cursor: pointer;
+    min-width: 0;
+  }
+  .lookup-word {
+    font-size: 14.5px;
+    font-weight: 800;
+    color: var(--primary);
+    text-decoration: underline;
+  }
+  .lookup-meta {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+  .count-badge {
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+  }
+  .count-badge.zero {
+    background: var(--kw-bg);
+    color: var(--kw-text);
+  }
+
+  /* Bottom 6-Tab Bar */
+  nav.bottom-tabs {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    background: var(--bg-card);
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    padding: 5px 4px calc(5px + env(safe-area-inset-bottom));
+    gap: 2px;
+  }
+  .tab-btn {
+    flex: 1;
+    min-width: 0;
+    background: none;
+    border: none;
+    padding: 5px 1px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    color: var(--text-muted);
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    border-radius: 8px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .tab-btn.active {
+    color: var(--primary);
+    background: var(--primary-light);
+  }
+
+  /* Selection Floating Bar */
+  .selection-bar {
+    position: fixed;
+    left: 10px;
+    right: 10px;
+    bottom: calc(64px + env(safe-area-inset-bottom));
+    z-index: 150;
+    max-width: 700px;
+    margin: 0 auto;
+    background: #1c1917;
+    color: #fff;
+    padding: 9px 12px;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.28);
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .selection-bar.show { display: flex; }
+  .selection-text {
+    font-size: 12.5px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* Modals */
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: rgba(15, 23, 42, 0.65);
+    padding: 16px;
+    overflow-y: auto;
+  }
+  .modal-backdrop.show {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+  }
+  .modal-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    width: 100%;
+    max-width: 600px;
+    border-radius: 16px;
+    padding: 16px;
+    margin-top: 12px;
+    margin-bottom: 30px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+  }
+  .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+    gap: 8px;
+  }
+  .modal-title {
+    font-size: 14.5px;
+    font-weight: 800;
+    margin: 0;
+  }
+  .close-btn {
+    background: var(--bg-sub);
+    border: 1px solid var(--border);
+    color: var(--text-main);
+    border-radius: 8px;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .modal-sub-tabs {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .modal-sub-tab {
+    flex: 1;
+    padding: 7px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--bg-sub);
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    text-align: center;
+  }
+  .modal-sub-tab.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .overview-item {
+    padding: 10px;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+  }
+  .overview-item:last-child { border-bottom: none; }
+  .overview-rank {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--primary);
+  }
+  .overview-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    margin-top: 2px;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-3px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div class="app-title">
+      <svg class="svg-icon" style="color: var(--primary);" viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+      <span>MARKET</span>
+      <span class="date-badge" id="uiDateBadge">未読込</span>
+    </div>
+    <div class="header-actions">
+      <div class="theme-dots" title="テーマカラー変更">
+        <button class="theme-dot active" data-theme-btn="navy" style="background:#1d4ed8;" onclick="setTheme('navy')" aria-label="ネイビー"></button>
+        <button class="theme-dot" data-theme-btn="emerald" style="background:#0f766e;" onclick="setTheme('emerald')" aria-label="エメラルド"></button>
+        <button class="theme-dot" data-theme-btn="amber" style="background:#ea580c;" onclick="setTheme('amber')" aria-label="アンバー"></button>
+        <button class="theme-dot" data-theme-btn="dark" style="background:#1e293b;" onclick="setTheme('dark')" aria-label="ダーク"></button>
+      </div>
+      <button class="icon-btn" onclick="toggleFontSize()" id="fontSizeBtn" title="文字サイズ切替">文字:標準</button>
+      <button class="icon-btn" onclick="openRandomArticle()" title="過去市況ランダム表示">
+        <svg class="svg-icon" viewBox="0 0 24 24"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+        <span>ランダム</span>
+      </button>
+      <button class="icon-btn" onclick="openOverviewModal('today')">
+        <svg class="svg-icon" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+        <span>一覧</span>
+      </button>
+      <button class="icon-btn" onclick="toggleAllDrawers()" id="expandAllBtn">
+        <svg class="svg-icon" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        <span id="expandAllLabel">全開</span>
+      </button>
+    </div>
+  </div>
+  <div class="genre-scroller" id="genreScroller"></div>
+  <div class="rank-scroller" id="rankScroller"></div>
+</header>
+
+<main id="mainContent"></main>
+
+<div id="selectionBar" class="selection-bar">
+  <div class="selection-text" id="selectionPreviewText">選択語句</div>
+  <div style="display:flex;gap:6px;flex-shrink:0;">
+    <button type="button" class="std-btn primary" style="padding:5px 9px;font-size:11.5px;" onclick="addPendingSelectionToLookup()">＋ 後で調べる</button>
+    <button type="button" class="std-btn" style="padding:5px 8px;font-size:11.5px;" onclick="clearSelectionBar()">×</button>
+  </div>
+</div>
+
+<!-- Footer 6 Tabs -->
+<nav class="bottom-tabs" id="bottomTabs">
+  <button class="tab-btn active" data-tab="analysis" onclick="switchTab('analysis')">
+    <svg class="svg-icon svg-icon-lg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <span>行間・需給</span>
+  </button>
+  <button class="tab-btn" data-tab="connect" onclick="switchTab('connect')">
+    <svg class="svg-icon svg-icon-lg" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+    <span>波及・歴史</span>
+  </button>
+  <button class="tab-btn" data-tab="essay" onclick="switchTab('essay')">
+    <svg class="svg-icon svg-icon-lg" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+    <span>是正・家計</span>
+  </button>
+  <button class="tab-btn" data-tab="journalism" onclick="switchTab('journalism')">
+    <svg class="svg-icon svg-icon-lg" viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+    <span>展望・取材</span>
+  </button>
+  <button class="tab-btn" data-tab="lookup" onclick="switchTab('lookup')">
+    <svg class="svg-icon svg-icon-lg" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+    <span>後で検索(<span id="lookupBadgeCount">0</span>)</span>
+  </button>
+  <button class="tab-btn" data-tab="data" onclick="switchTab('data')">
+    <svg class="svg-icon svg-icon-lg" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+    <span>JSON読込</span>
+  </button>
+</nav>
+
+<!-- Card List & Clips & Cross-Search Overview Modal -->
+<div class="modal-backdrop" id="overviewModal" onclick="if(event.target===this) closeOverviewModal()">
+  <div class="modal-card" id="overviewModalCard">
+    <div class="modal-header">
+      <h3 class="modal-title" id="overviewModalTitle">カード一覧・クリップ・横断検索</h3>
+      <button class="close-btn" onclick="closeOverviewModal()">閉じる</button>
+    </div>
+    <div class="modal-sub-tabs">
+      <button type="button" class="modal-sub-tab active" id="ovTabToday" onclick="switchOverviewMode('today')">現在の売り場一覧</button>
+      <button type="button" class="modal-sub-tab" id="ovTabClips" onclick="switchOverviewMode('clips')">★ クリップ (<span id="clipCountModal">0</span>)</button>
+      <button type="button" class="modal-sub-tab" id="ovTabSearch" onclick="switchOverviewMode('search')">過去横断検索</button>
+    </div>
+    <div id="overviewBody"></div>
+  </div>
+</div>
+
+<!-- Entity Detail Modal (Keyword / Player / Sector) -->
+<div class="modal-backdrop" id="entityModal" onclick="if(event.target===this) closeEntityModal()">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h3 class="modal-title" id="entityModalTitle">詳細情報</h3>
+      <button class="close-btn" onclick="closeEntityModal()">閉じる</button>
+    </div>
+    <div id="entityModalBody"></div>
+  </div>
+</div>
+
+<script>
+// ==========================================
+// 1. Storage & Domain Constants (Market Deck v1)
+// ==========================================
+const STORAGE_KEYS = {
+  DECKS: "market_deck_v1_decks",
+  CLIPS: "market_deck_v1_clips",
+  LOOKUP: "market_deck_v1_lookup",
+  ACTIVE_BATCH: "market_deck_v1_active_batch",
+  ACTIVE_DECK: "market_deck_v1_active_deck",
+  ACTIVE_GENRE: "market_deck_v1_active_genre",
+  THEME: "market_deck_v1_theme",
+  FONT_SIZE: "market_deck_v1_fontsize"
+};
+
+const GENRE_ORDER = [
+  "全体総括・相関",
+  "1F：為替・エネルギー",
+  "1F：金属・建材・穀物",
+  "2F：日本株・国内産業",
+  "是正・家計・アノマリー"
+];
+
+function safeGet(key, fallback) {
+  try {
+    const v = localStorage.getItem(key);
+    return v !== null ? v : fallback;
+  } catch (e) {
+    return fallback;
+  }
+}
+
+function safeSet(key, val) {
+  try {
+    localStorage.setItem(key, val);
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+
+let allDecks = [];
+try {
+  const parsed = JSON.parse(safeGet(STORAGE_KEYS.DECKS, "[]"));
+  allDecks = Array.isArray(parsed) ? parsed : [];
+} catch (e) {
+  allDecks = [];
+}
+
+let clippedArticles = [];
+try {
+  const parsedC = JSON.parse(safeGet(STORAGE_KEYS.CLIPS, "[]"));
+  clippedArticles = Array.isArray(parsedC) ? parsedC : [];
+} catch (e) {
+  clippedArticles = [];
+}
+
+let lookupList = [];
+try {
+  const parsedL = JSON.parse(safeGet(STORAGE_KEYS.LOOKUP, "[]"));
+  lookupList = Array.isArray(parsedL) ? parsedL : [];
+} catch (e) {
+  lookupList = [];
+}
+
+let activeBatchId = safeGet(STORAGE_KEYS.ACTIVE_BATCH, "");
+let activeGenre = safeGet(STORAGE_KEYS.ACTIVE_GENRE, "全体総括・相関");
+let activeDeckId = safeGet(STORAGE_KEYS.ACTIVE_DECK, "");
+let currentCardIndex = 0;
+let currentTab = "analysis";
+let allExpanded = false;
+let pendingSelection = "";
+let deckSearchQuery = "";
+let lookupFilterStatus = "all";
+let lookupFilterCategory = "all";
+let lookupFilterDate = "all";
+let lookupSortBy = "newest";
+let overviewMode = "today";
+let clipGenreFilter = "all";
+let crossSearchQuery = "";
+let armedDeleteKey = "";
+let lastImportBanner = "";
+
+function slotWeight(slot) {
+  const s = String(slot || "");
+  if (s.indexOf("夜") !== -1 || s.indexOf("夕") !== -1 || s.indexOf("引け") !== -1) return 3;
+  if (s.indexOf("午後") !== -1 || s.indexOf("pm") !== -1 || s.indexOf("PM") !== -1) return 2;
+  if (s.indexOf("午前") !== -1 || s.indexOf("朝") !== -1 || s.indexOf("am") !== -1 || s.indexOf("AM") !== -1) return 1;
+  return 0;
+}
+
+function sortDecksDesc() {
+  allDecks.sort(function(a, b) {
+    const dateCmp = String(b.date || "").localeCompare(String(a.date || ""));
+    if (dateCmp !== 0) return dateCmp;
+    const swCmp = slotWeight(b.slot) - slotWeight(a.slot);
+    if (swCmp !== 0) return swCmp;
+    const impCmp = (Number(b.imported_at) || 0) - (Number(a.imported_at) || 0);
+    if (impCmp !== 0) return impCmp;
+    return String(b.deck_id || "").localeCompare(String(a.deck_id || ""));
+  });
+}
+
+function saveDecks() {
+  if (!safeSet(STORAGE_KEYS.DECKS, JSON.stringify(allDecks))) {
+    alert("ブラウザの保存容量上限に達しました。不要なバッチを削除するかバックアップ後に整理してください。");
+  }
+}
+
+function saveClips() {
+  safeSet(STORAGE_KEYS.CLIPS, JSON.stringify(clippedArticles));
+  const el = document.getElementById("clipCountModal");
+  if (el) el.textContent = String(clippedArticles.length);
+}
+
+function saveLookup() {
+  safeSet(STORAGE_KEYS.LOOKUP, JSON.stringify(lookupList));
+  updateLookupBadge();
+}
+
+function updateLookupBadge() {
+  const el = document.getElementById("lookupBadgeCount");
+  if (el) el.textContent = String(lookupList.length);
+}
+
+function normalizeGenreName(g) {
+  const s = String(g || "全体総括・相関").trim();
+  if (!s) return "全体総括・相関";
+  if (s.indexOf("総括") !== -1 || s.indexOf("相関") !== -1 || s === "総合") return "全体総括・相関";
+  if (s.indexOf("為替") !== -1 || s.indexOf("エネルギー") !== -1) return "1F：為替・エネルギー";
+  if (s.indexOf("金属") !== -1 || s.indexOf("建材") !== -1 || s.indexOf("穀物") !== -1 || s.indexOf("食料") !== -1) return "1F：金属・建材・穀物";
+  if (s.indexOf("2F") !== -1 || s.indexOf("日本株") !== -1 || s.indexOf("国内") !== -1 || s.indexOf("セクター") !== -1) return "2F：日本株・国内産業";
+  if (s.indexOf("是正") !== -1 || s.indexOf("家計") !== -1 || s.indexOf("アノマリー") !== -1 || s.indexOf("裏事情") !== -1) return "是正・家計・アノマリー";
+  return s;
+}
+
+function getBatchKey(deck) {
+  if (!deck) return "";
+  if (deck.batch_id) return String(deck.batch_id);
+  const idx = String(deck.deck_id || "").indexOf("__");
+  if (idx > 0) return String(deck.deck_id).slice(0, idx);
+  return String(deck.deck_id || ((deck.date || "") + "_" + (deck.slot || "")));
+}
+
+function ensureActiveDeck() {
+  sortDecksDesc();
+  if (allDecks.length === 0) {
+    activeDeckId = "";
+    activeBatchId = "";
+    return null;
+  }
+
+  if (!activeBatchId || !allDecks.some(function(d) { return getBatchKey(d) === activeBatchId; })) {
+    activeBatchId = getBatchKey(allDecks[0]);
+    safeSet(STORAGE_KEYS.ACTIVE_BATCH, activeBatchId);
+  }
+
+  const normG = normalizeGenreName(activeGenre);
+
+  let deck = allDecks.find(function(d) {
+    return getBatchKey(d) === activeBatchId && normalizeGenreName(d.genre) === normG;
+  });
+
+  if (!deck) {
+    const byGenre = allDecks.filter(function(d) {
+      return normalizeGenreName(d.genre) === normG;
+    });
+    if (byGenre.length === 0) {
+      activeDeckId = "";
+      return null;
+    }
+    deck = byGenre.find(function(d) { return d.deck_id === activeDeckId; }) || byGenre[0];
+  }
+
+  activeDeckId = deck.deck_id;
+  activeBatchId = getBatchKey(deck);
+  safeSet(STORAGE_KEYS.ACTIVE_DECK, activeDeckId);
+  safeSet(STORAGE_KEYS.ACTIVE_BATCH, activeBatchId);
+  return deck;
+}
+
+function getActiveDeck() {
+  return ensureActiveDeck();
+}
+
+function getActiveItem() {
+  const deck = getActiveDeck();
+  if (!deck || !Array.isArray(deck.items) || deck.items.length === 0) return null;
+  if (currentCardIndex < 0 || currentCardIndex >= deck.items.length) {
+    currentCardIndex = 0;
+  }
+  return deck.items[currentCardIndex];
+}
+
+function computeClipId(deck, item, idx) {
+  if (!deck || !item) return "";
+  const bk = getBatchKey(deck);
+  const g = normalizeGenreName(deck.genre);
+  const keyPart = String(item.topic_label || item.title || idx || "").trim().slice(0, 40);
+  return bk + "__" + g + "__" + keyPart;
+}
+
+function isArticleClipped(deck, item, idx) {
+  const cid = computeClipId(deck, item, idx);
+  if (!cid) return false;
+  return clippedArticles.some(function(c) { return c.clip_id === cid; });
+}
+
+function toggleArticleClip() {
+  const deck = getActiveDeck();
+  const item = getActiveItem();
+  if (!deck || !item) return;
+  const cid = computeClipId(deck, item, currentCardIndex);
+  const idx = clippedArticles.findIndex(function(c) { return c.clip_id === cid; });
+  if (idx >= 0) {
+    clippedArticles.splice(idx, 1);
+  } else {
+    clippedArticles.unshift({
+      clip_id: cid,
+      clipped_at: Date.now(),
+      deck_id: deck.deck_id,
+      date: deck.date || "",
+      slot: deck.slot || "",
+      genre: normalizeGenreName(deck.genre),
+      card_index: currentCardIndex,
+      topic_label: item.topic_label || item.title || "",
+      item: JSON.parse(JSON.stringify(item))
+    });
+  }
+  saveClips();
+  renderGenreAndRankScrollers();
+  renderMain();
+}
+
+// ==========================================
+// 2. Icons & Utilities
+// ==========================================
+const ICONS = {
+  search: '<svg class="svg-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>',
+  link: '<svg class="svg-icon" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>',
+  pen: '<svg class="svg-icon" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>',
+  mic: '<svg class="svg-icon" viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>',
+  book: '<svg class="svg-icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
+  flame: '<svg class="svg-icon" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>',
+  key: '<svg class="svg-icon" viewBox="0 0 24 24"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>',
+  bulb: '<svg class="svg-icon" viewBox="0 0 24 24"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>',
+  chevLeft: '<svg class="svg-icon" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>',
+  chevRight: '<svg class="svg-icon" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>',
+  pin: '<svg class="svg-icon" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
+  db: '<svg class="svg-icon" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>',
+  copy: '<svg class="svg-icon" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
+  user: '<svg class="svg-icon" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',
+  building: '<svg class="svg-icon" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"/><line x1="9" y1="6" x2="9" y2="6.01"/><line x1="15" y1="6" x2="15" y2="6.01"/><line x1="9" y1="10" x2="9" y2="10.01"/><line x1="15" y1="10" x2="15" y2="10.01"/><line x1="9" y1="14" x2="9" y2="14.01"/><line x1="15" y1="14" x2="15" y2="14.01"/></svg>',
+  pulse: '<svg class="svg-icon" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>',
+  home: '<svg class="svg-icon" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>',
+  clock: '<svg class="svg-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>'
+};
+
+function escHtml(str) {
+  if (str === null || str === undefined) return "";
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function safeUrl(url) {
+  if (!url) return "";
+  const t = String(url).trim();
+  if (/^https?:\/\//i.test(t)) return t;
+  return "https://www.google.com/search?q=" + encodeURIComponent(t);
+}
+
+function highlightEntities(rawText, item) {
+  if (!rawText) return "";
+  const tokens = [];
+  if (item && Array.isArray(item.players)) {
+    item.players.forEach(function(p, idx) {
+      const nm = p && (p.name || p.term);
+      if (nm && String(nm).trim().length >= 2) {
+        tokens.push({ word: String(nm).trim(), type: "person", idx: idx });
+      }
+    });
+  }
+  if (item && Array.isArray(item.people)) {
+    item.people.forEach(function(p, idx) {
+      const nm = p && (p.name || p.term);
+      if (nm && String(nm).trim().length >= 2) {
+        tokens.push({ word: String(nm).trim(), type: "person", idx: idx });
+      }
+    });
+  }
+  if (item && Array.isArray(item.sectors)) {
+    item.sectors.forEach(function(o, idx) {
+      const nm = o && (o.name || o.term);
+      if (nm && String(nm).trim().length >= 2) {
+        tokens.push({ word: String(nm).trim(), type: "org", idx: idx });
+      }
+    });
+  }
+  if (item && Array.isArray(item.organizations)) {
+    item.organizations.forEach(function(o, idx) {
+      const nm = o && (o.name || o.term);
+      if (nm && String(nm).trim().length >= 2) {
+        tokens.push({ word: String(nm).trim(), type: "org", idx: idx });
+      }
+    });
+  }
+  if (item && Array.isArray(item.keywords)) {
+    item.keywords.forEach(function(k, idx) {
+      const nm = typeof k === "string" ? k : (k && (k.term || k.name));
+      if (nm && String(nm).trim().length >= 2) {
+        tokens.push({ word: String(nm).trim(), type: "kw", idx: idx });
+      }
+    });
+  }
+  if (tokens.length === 0) return escHtml(rawText);
+
+  const uniq = new Map();
+  tokens.forEach(function(t) {
+    if (!uniq.has(t.word)) uniq.set(t.word, t);
+  });
+  const sorted = Array.from(uniq.values()).sort(function(a, b) {
+    return b.word.length - a.word.length;
+  });
+
+  const text = String(rawText);
+  let out = "";
+  let pos = 0;
+  while (pos < text.length) {
+    let hit = null;
+    for (let i = 0; i < sorted.length; i++) {
+      if (text.startsWith(sorted[i].word, pos)) {
+        hit = sorted[i];
+        break;
+      }
+    }
+    if (hit) {
+      const cls = hit.type === "person" ? "hl-person" : (hit.type === "org" ? "hl-org" : "hl-kw");
+      out += '<span class="' + cls + '" onclick="openEntityModal('' + hit.type + '',' + hit.idx + ')">' + escHtml(hit.word) + '</span>';
+      pos += hit.word.length;
+    } else {
+      out += escHtml(text[pos]);
+      pos += 1;
+    }
+  }
+  return out;
+}
+
+// ==========================================
+// 3. Theme, Font Size & Header Controls
+// ==========================================
+function setTheme(themeName) {
+  if (themeName === "navy") {
+    document.documentElement.removeAttribute("data-theme");
+  } else {
+    document.documentElement.setAttribute("data-theme", themeName);
+  }
+  safeSet(STORAGE_KEYS.THEME, themeName);
+  document.querySelectorAll(".theme-dot").forEach(function(dot) {
+    dot.classList.toggle("active", dot.dataset.themeBtn === themeName);
+  });
+}
+
+function applyFontSize(sz) {
+  const btn = document.getElementById("fontSizeBtn");
+  if (sz === "large") {
+    document.documentElement.setAttribute("data-fontsize", "large");
+    if (btn) btn.textContent = "文字:大";
+  } else {
+    document.documentElement.removeAttribute("data-fontsize");
+    if (btn) btn.textContent = "文字:標準";
+  }
+  safeSet(STORAGE_KEYS.FONT_SIZE, sz);
+}
+
+function toggleFontSize() {
+  const cur = safeGet(STORAGE_KEYS.FONT_SIZE, "normal");
+  applyFontSize(cur === "large" ? "normal" : "large");
+}
+
+function updateHeaderBadges() {
+  const deck = getActiveDeck();
+  const badge = document.getElementById("uiDateBadge");
+  if (!deck) {
+    badge.textContent = "未読込";
+    return;
+  }
+  const parts = (deck.date || "").split("-");
+  const shortD = parts.length === 3 ? (parseInt(parts[1], 10) + "/" + parseInt(parts[2], 10)) : (deck.date || "");
+  badge.textContent = shortD + (deck.slot ? " " + deck.slot : "");
+}
+
+function renderGenreAndRankScrollers() {
+  const genreEl = document.getElementById("genreScroller");
+  const rankEl = document.getElementById("rankScroller");
+  const deck = getActiveDeck();
+
+  const existingGenres = new Set(allDecks.map(function(d) { return normalizeGenreName(d.genre); }));
+  const allGenres = Array.from(new Set(GENRE_ORDER.concat(Array.from(existingGenres))));
+
+  genreEl.innerHTML = allGenres.map(function(g) {
+    const count = allDecks.filter(function(d) { return normalizeGenreName(d.genre) === g; }).length;
+    const isAct = normalizeGenreName(activeGenre) === g;
+    return '<button type="button" class="genre-chip ' + (isAct ? "active" : "") + '" onclick="selectGenre('' + escHtml(g) + '')">' +
+      escHtml(g) + (count > 0 ? " (" + count + ")" : "") +
+    '</button>';
+  }).join("");
+
+  if (!deck || !Array.isArray(deck.items) || deck.items.length === 0) {
+    rankEl.innerHTML = "";
+    return;
+  }
+
+  rankEl.innerHTML = deck.items.map(function(item, idx) {
+    const isAct = idx === currentCardIndex;
+    const clipped = isArticleClipped(deck, item, idx);
+    const label = item.topic_label || item.short_title || (item.title ? item.title.slice(0, 12) : ("テーマ" + (idx + 1)));
+    const delta = item.change_pct ? (' <span class="chip-delta">' + escHtml(item.change_pct) + '</span>') : "";
+    return '<button type="button" class="rank-chip ' + (isAct ? "active" : "") + '" onclick="selectCardIndex(' + idx + ')">' +
+      (clipped ? '<span class="clip-star">★</span>' : '') + escHtml(label) + delta +
+    '</button>';
+  }).join("");
+
+  const activeChip = rankEl.querySelector(".rank-chip.active");
+  if (activeChip && activeChip.scrollIntoView) {
+    activeChip.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+  }
+}
+
+function selectGenre(genreName) {
+  const normG = normalizeGenreName(genreName);
+  activeGenre = normG;
+  safeSet(STORAGE_KEYS.ACTIVE_GENRE, normG);
+
+  let targetDeck = allDecks.find(function(d) {
+    return getBatchKey(d) === activeBatchId && normalizeGenreName(d.genre) === normG;
+  });
+  if (!targetDeck) {
+    const matching = allDecks.filter(function(d) { return normalizeGenreName(d.genre) === normG; });
+    targetDeck = matching[0] || null;
+  }
+
+  if (targetDeck) {
+    activeDeckId = targetDeck.deck_id;
+    activeBatchId = getBatchKey(targetDeck);
+    safeSet(STORAGE_KEYS.ACTIVE_DECK, activeDeckId);
+    safeSet(STORAGE_KEYS.ACTIVE_BATCH, activeBatchId);
+    currentCardIndex = 0;
+  } else {
+    activeDeckId = "";
+    safeSet(STORAGE_KEYS.ACTIVE_DECK, "");
+    currentCardIndex = 0;
+  }
+  allExpanded = false;
+  updateExpandBtnLabel();
+  if (currentTab === "lookup" || currentTab === "data") {
+    currentTab = "analysis";
+    syncBottomTabActive();
+  }
+  renderAll();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function selectCardIndex(idx) {
+  const deck = getActiveDeck();
+  if (!deck || !Array.isArray(deck.items) || idx < 0 || idx >= deck.items.length) return;
+  currentCardIndex = idx;
+  allExpanded = false;
+  updateExpandBtnLabel();
+  if (currentTab === "lookup" || currentTab === "data") {
+    currentTab = "analysis";
+    syncBottomTabActive();
+  }
+  renderGenreAndRankScrollers();
+  renderMain();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function syncBottomTabActive() {
+  document.querySelectorAll(".tab-btn").forEach(function(btn) {
+    btn.classList.toggle("active", btn.dataset.tab === currentTab);
+  });
+}
+
+function switchTab(tab) {
+  currentTab = tab;
+  allExpanded = false;
+  armedDeleteKey = "";
+  updateExpandBtnLabel();
+  syncBottomTabActive();
+  renderMain();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function toggleDrawer(id, btn) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const isOpen = el.classList.toggle("show");
+  btn.classList.toggle("open", isOpen);
+  const arr = btn.querySelector(".arrow");
+  if (arr) arr.textContent = isOpen ? "▲ 閉じる" : "▼ 開く";
+}
+
+function toggleAllDrawers() {
+  allExpanded = !allExpanded;
+  updateExpandBtnLabel();
+  document.querySelectorAll(".answer-drawer").forEach(function(el) {
+    el.classList.toggle("show", allExpanded);
+  });
+  document.querySelectorAll(".toggle-btn").forEach(function(btn) {
+    btn.classList.toggle("open", allExpanded);
+    const arrow = btn.querySelector(".arrow");
+    if (arrow) arrow.textContent = allExpanded ? "▲ 閉じる" : "▼ 開く";
+  });
+}
+
+function updateExpandBtnLabel() {
+  const label = document.getElementById("expandAllLabel");
+  if (label) label.textContent = allExpanded ? "全閉" : "全開";
+}
+
+function openRandomArticle() {
+  const pool = [];
+  allDecks.forEach(function(d) {
+    (d.items || []).forEach(function(it, idx) {
+      if (d.deck_id === activeDeckId && idx === currentCardIndex) return;
+      pool.push({ deckId: d.deck_id, batchId: getBatchKey(d), genre: d.genre || "全体総括・相関", cardIndex: idx });
+    });
+  });
+  if (pool.length === 0) {
+    if (allDecks.length === 0) switchTab("data");
+    return;
+  }
+  const pick = pool[Math.floor(Math.random() * pool.length)];
+  activeDeckId = pick.deckId;
+  activeBatchId = pick.batchId;
+  activeGenre = normalizeGenreName(pick.genre);
+  currentCardIndex = pick.cardIndex;
+  allExpanded = false;
+  updateExpandBtnLabel();
+  safeSet(STORAGE_KEYS.ACTIVE_DECK, activeDeckId);
+  safeSet(STORAGE_KEYS.ACTIVE_BATCH, activeBatchId);
+  safeSet(STORAGE_KEYS.ACTIVE_GENRE, activeGenre);
+  if (currentTab === "lookup" || currentTab === "data") {
+    currentTab = "analysis";
+    syncBottomTabActive();
+  }
+  renderAll();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+// ==========================================
+// 4. Main Rendering (Market Deep Study Deck)
+// ==========================================
+function renderCitation(label, url, factType) {
+  if (!label && !url && !factType) return "";
+  const gUrl = label ? ("https://www.google.com/search?q=" + encodeURIComponent(label)) : "";
+  const href = url ? safeUrl(url) : gUrl;
+  const isRumor = factType && (factType.indexOf("噂") !== -1 || factType.indexOf("思惑") !== -1 || factType.indexOf("推測") !== -1);
+  return '<div class="cite-row">' +
+    (factType ? '<span class="' + (isRumor ? "rumor-pill" : "fact-pill") + '">' + escHtml(factType) + '</span>' : '') +
+    (href ? '<span>出典：<a href="' + escHtml(href) + '" target="_blank" rel="noopener noreferrer">' + escHtml(label || url) + '</a></span>' : '') +
+  '</div>';
+}
+
+function getVitalPillClass(cond) {
+  const s = String(cond || "");
+  if (s.indexOf("高熱") !== -1 || s.indexOf("警報") !== -1 || s.indexOf("過熱") !== -1 || s.indexOf("異常") !== -1) return "vital-hot";
+  if (s.indexOf("微熱") !== -1 || s.indexOf("警戒") !== -1 || s.indexOf("やや") !== -1) return "vital-warm";
+  if (s.indexOf("低体温") !== -1 || s.indexOf("不況") !== -1 || s.indexOf("売られ") !== -1) return "vital-cold";
+  return "vital-normal";
+}
+
+function renderW5H1List(wObj, item) {
+  if (!wObj || typeof wObj !== "object") return "";
+  const keys = [
+    { k: "who", label: "Who（誰が）" },
+    { k: "what", label: "What（何が）" },
+    { k: "when", label: "When（いつ）" },
+    { k: "where", label: "Where（どこへ）" },
+    { k: "why", label: "Why（なぜ）" },
+    { k: "how", label: "How（どのように）" }
+  ];
+  const rows = keys.filter(function(x) { return wObj[x.k]; }).map(function(x) {
+    return '<div style="font-size:calc(var(--base-font) - 1.5px);margin-top:4px;">' +
+      '<span class="w5h1-tag">' + x.label + '</span>' +
+      highlightEntities(wObj[x.k], item) +
+    '</div>';
+  });
+  return rows.join("");
+}
+
+function renderMain() {
+  const main = document.getElementById("mainContent");
+  updateLookupBadge();
+
+  if (currentTab === "lookup") {
+    renderLookupTab(main);
+    return;
+  }
+
+  if (currentTab === "data") {
+    renderDataTab(main);
+    return;
+  }
+
+  const deck = getActiveDeck();
+  if (!deck) {
+    if (allDecks.length === 0) {
+      main.innerHTML =
+        '<div class="empty-state-card">' +
+          '<div class="empty-icon-wrap">' + ICONS.db + '</div>' +
+          '<h2 class="empty-title">市況学習データがまだ登録されていません</h2>' +
+          '<p class="empty-desc">フッター右端の「JSON読込」タブから、市況館スクショを元に生成したJSONを取り込むと即座に学習デッキが展開されます。</p>' +
+          '<button type="button" class="empty-cta-btn" onclick="switchTab('data')">' +
+            ICONS.db + ' <span>JSONデータを読み込む</span>' +
+          '</button>' +
+        '</div>';
+    } else {
+      main.innerHTML =
+        '<div class="empty-state-card">' +
+          '<div class="empty-icon-wrap">' + ICONS.db + '</div>' +
+          '<h2 class="empty-title">「' + escHtml(activeGenre) + '」のJSONはまだ未登録です</h2>' +
+          '<p class="empty-desc">「' + escHtml(activeGenre) + '」カテゴリのJSONを読み込むと、ここで切り替えて学習できます。</p>' +
+          '<button type="button" class="empty-cta-btn" onclick="switchTab('data')">' +
+            ICONS.db + ' <span>JSONを読み込む</span>' +
+          '</button>' +
+        '</div>';
+    }
+    return;
+  }
+
+  const item = getActiveItem();
+  if (!item) {
+    main.innerHTML = '<div class="section-card"><p>カードデータが空です。</p></div>';
+    return;
+  }
+
+  const items = deck.items || [];
+  const curIdx = currentCardIndex;
+  const prevIdx = curIdx > 0 ? (curIdx - 1) : null;
+  const nextIdx = curIdx < items.length - 1 ? (curIdx + 1) : null;
+  const clipped = isArticleClipped(deck, item, curIdx);
+
+  const sourceLinksHtml = (Array.isArray(item.source_links) && item.source_links.length > 0)
+    ? '<div class="source-links">' + item.source_links.map(function(l) {
+        return '<a class="source-chip" href="' + escHtml(safeUrl(l.url)) + '" target="_blank" rel="noopener noreferrer">参考資料：' + escHtml(l.label || "ソース") + '</a>';
+      }).join("") + '</div>'
+    : "";
+
+  const prevGenreInfo = prevIdx === null ? getAdjacentGenreInfo("prev") : null;
+  const nextGenreInfo = nextIdx === null ? getAdjacentGenreInfo("next") : null;
+  const prevBtnAction = prevIdx !== null
+    ? ('selectCardIndex(' + prevIdx + ')')
+    : (prevGenreInfo ? 'navigateAdjacentGenre('prev')' : '');
+  const nextBtnAction = nextIdx !== null
+    ? ('selectCardIndex(' + nextIdx + ')')
+    : (nextGenreInfo ? 'navigateAdjacentGenre('next')' : '');
+  const prevBtnLabel = prevIdx !== null
+    ? (items[prevIdx].topic_label || '前のカード')
+    : (prevGenreInfo ? (prevGenreInfo.genre) : '前のカード');
+  const nextBtnLabel = nextIdx !== null
+    ? (items[nextIdx].topic_label || '次のカード')
+    : (nextGenreInfo ? (nextGenreInfo.genre) : '次のカード');
+
+  // Health / Vital Check Box
+  const hc = item.health_check || {};
+  const hasVital = hc.current_value || hc.healthy_range || hc.danger_line || hc.condition || item.change_pct;
+  const vitalHtml = hasVital
+    ? '<div class="vital-grid">' +
+        '<div class="vital-cell">' +
+          '<span class="vital-label">現在値・騰落</span>' +
+          '<span class="vital-val">' + escHtml(hc.current_value || "指標全体") + (item.change_pct ? ' (' + escHtml(item.change_pct) + ')' : '') + '</span>' +
+        '</div>' +
+        '<div class="vital-cell">' +
+          '<span class="vital-label">相場体温・重要度</span>' +
+          '<span class="vital-pill ' + getVitalPillClass(hc.condition || item.alert_badge) + '">' + escHtml(hc.condition || item.alert_badge || "平熱（標準）") + '</span>' +
+        '</div>' +
+        '<div class="vital-cell">' +
+          '<span class="vital-label">健全・標準レンジ（平熱）</span>' +
+          '<span class="vital-val">' + escHtml(hc.healthy_range || "構造要因により変動") + '</span>' +
+        '</div>' +
+        '<div class="vital-cell">' +
+          '<span class="vital-label">異常値・警戒ライン</span>' +
+          '<span class="vital-val">' + escHtml(hc.danger_line || "急変時は要注意") + '</span>' +
+        '</div>' +
+      '</div>'
+    : "";
+
+  const heroHtml =
+    '<div class="swipe-hint">' +
+      '<button type="button" class="swipe-nav-btn" onclick="' + prevBtnAction + '" ' + (!prevBtnAction ? "disabled" : "") + '>' +
+        ICONS.chevLeft + ' <span>' + escHtml(prevBtnLabel.slice(0, 12)) + '</span>' +
+      '</button>' +
+      '<span>' + (curIdx + 1) + ' / ' + items.length + '</span>' +
+      '<button type="button" class="swipe-nav-btn" onclick="' + nextBtnAction + '" ' + (!nextBtnAction ? "disabled" : "") + '>' +
+        '<span>' + escHtml(nextBtnLabel.slice(0, 12)) + '</span> ' + ICONS.chevRight +
+      '</button>' +
+    '</div>' +
+    '<div class="hero-card">' +
+      '<div class="hero-meta">' +
+        '<div class="hero-meta-left">' +
+          '<span class="card-num-label">' + escHtml(item.floor_tag || deck.genre || "MARKET") + '</span>' +
+          '<span class="cat-badge">' + escHtml(item.importance_tag || item.category || "構造分析") + '</span>' +
+        '</div>' +
+        '<button type="button" class="clip-toggle-btn ' + (clipped ? "clipped" : "") + '" onclick="toggleArticleClip()" aria-label="' + (clipped ? "クリップ解除" : "クリップ") + '" title="' + (clipped ? "クリップ解除" : "クリップ") + '">' +
+          '<svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>' +
+        '</button>' +
+      '</div>' +
+      '<h1 class="hero-title">' + escHtml(item.title || "") + '</h1>' +
+      vitalHtml +
+      '<div class="legend-row">' +
+        '<span><span class="hl-kw">黄</span>＝用語・指標</span>' +
+        '<span><span class="hl-person">水色</span>＝プレイヤー</span>' +
+        '<span><span class="hl-org">紫</span>＝セクター・商品</span>' +
+        '<span>※文字選択で後で検索</span>' +
+      '</div>' +
+      '<p class="hero-summary">' + highlightEntities(item.summary || "", item) + '</p>' +
+      sourceLinksHtml +
+    '</div>';
+
+  let bodyHtml = "";
+
+  // ==========================================
+  // TAB 1: 行間・需給（なぜそうなるか / 教科書vs現実 / 損得 / 平熱の根拠）
+  // ==========================================
+  if (currentTab === "analysis") {
+    if (Array.isArray(item.deep_analysis) && item.deep_analysis.length > 0) {
+      bodyHtml += '<div class="section-card">' +
+        '<h2 class="section-title"><span class="section-title-left">' + ICONS.search + ' <span>行間解説・需給メカニズム（一般論＋直近推測）</span></span></h2>' +
+        item.deep_analysis.map(function(a) {
+          const txt = a.text || a.body || "";
+          return '<div class="analysis-item">' +
+            '<h3 class="analysis-heading"><span class="analysis-bullet"></span><span>' + escHtml(a.heading || "") + '</span></h3>' +
+            '<p class="analysis-text">' + highlightEntities(txt, item) + '</p>' +
+            renderW5H1List(a.w5h1, item) +
+            renderCitation(a.source_label, a.source_url, a.fact_type) +
+          '</div>';
+        }).join("") +
+      '</div>';
+    }
+
+    if (item.textbook_vs_reality && (item.textbook_vs_reality.textbook || item.textbook_vs_reality.reality)) {
+      const tr = item.textbook_vs_reality;
+      bodyHtml += '<div class="section-card">' +
+        '<h2 class="section-title"><span class="section-title-left">' + ICONS.pulse + ' <span>教科書的な解説と現実との乖離</span></span></h2>' +
+        (tr.textbook
+          ? '<div class="sub-card"><div class="sub-card-head"><span class="fact-pill">教科書のセオリー</span></div><div style="font-size:calc(var(--base-font) - 1px);">' + highlightEntities(tr.textbook, item) + '</div></div>'
+          : '') +
+        (tr.reality
+          ? '<div class="gap-box"><div class="gap-label">現実の市場で起きているねじれ・乖離</div><div style="font-size:calc(var(--base-font) - 1px);">' + highlightEntities(tr.reality, item) + '</div>' + renderW5H1List(tr.w5h1, item) + '</div>'
+          : '') +
+      '</div>';
+    }
+
+    if (Array.isArray(item.player_impacts) && item.player_impacts.length > 0) {
+      bodyHtml += '<div class="section-card">' +
+        '<h2 class="section-title"><span class="section-title-left"><span>誰が嬉しくて、誰が損するか（プレイヤー損得）</span></span></h2>' +
+        item.player_impacts.map(function(p) {
+          const st = p.stance || "";
+          const stCls = (st.indexOf("得") !== -1 || st.indexOf("嬉") !== -1 || st.indexOf("勝") !== -1) ? "stance-win" : ((st.indexOf("損") !== -1 || st.indexOf("苦") !== -1 || st.indexOf("敗") !== -1) ? "stance-lose" : "stance-mid");
+          return '<div class="sub-card">' +
+            '<div class="sub-card-head">' +
+              '<span>' + highlightEntities(p.player || "", item) + '</span>' +
+              (st ? '<span class="' + stCls + '">' + escHtml(st) + '</span>' : '') +
+            '</div>' +
+            '<div style="font-size:calc(var(--base-font) - 1px);">' + highlightEntities(p.impact || "", item) + '</div>' +
+            renderCitation(p.source_label, p.source_url, p.fact_type) +
+          '</div>';
+        }).join("") +
+      '</div>';
+    }
+
+    if (Array.isArray(item.market_notes) && item.market_notes.length > 0) {
+      bodyHtml += '<div class="section-card gossip-card">' +
+        '<h2 class="section-title" style="color:var(--gossip-accent);"><span class="section-title-left"><span>投機マネー・アノマリー・裏事情メモ</span></span></h2>' +
+        item.market_notes.map(function(g) {
+          const isR = (g.fact_type || "").indexOf("思惑") !== -1 || (g.fact_type || "").indexOf("噂") !== -1;
+          return '<div class="sub-card">' +
+            '<div class="sub-card-head">' +
+              '<span class="' + (isR ? "rumor-pill" : "fact-pill") + '">' + escHtml(g.fact_type || "市場文脈") + '</span>' +
+              '<span>' + escHtml(g.topic || "") + '</span>' +
+            '</div>' +
+            '<div style="font-size:calc(var(--base-font) - 1px);">' + highlightEntities(g.detail || "", item) + '</div>' +
+            renderCitation(g.source_label, g.source_url, null) +
+          '</div>';
+        }).join("") +
+      '</div>';
+    }
+
+    const pList = item.players || item.people || [];
+    const sList = item.sectors || item.organizations || [];
+    const kList = item.keywords || [];
+    if (pList.length > 0 || sList.length > 0 || kList.length > 0) {
+      bodyHtml += '<div class="section-card">' +
+        '<h2 class="section-title"><span class="section-title-left"><span>用語・プレイヤー・連動セクター辞典（タップで詳細）</span></span></h2>' +
+        '<div class="entity-grid">';
+      pList.forEach(function(p, idx) {
+        bodyHtml += '<div class="entity-box" onclick="openEntityModal('person',' + idx + ')">' +
+          '<div style="font-size:10.5px;font-weight:800;color:var(--person-text);">プレイヤー・機関</div>' +
+          '<div style="font-weight:800;font-size:13.5px;">' + escHtml(p.name || p.term || "") + '</div>' +
+          '<div style="font-size:11.5px;color:var(--text-muted);">' + escHtml(p.role || "") + '</div>' +
+        '</div>';
+      });
+      sList.forEach(function(o, idx) {
+        bodyHtml += '<div class="entity-box" onclick="openEntityModal('org',' + idx + ')">' +
+          '<div style="font-size:10.5px;font-weight:800;color:var(--org-text);">セクター・金融商品</div>' +
+          '<div style="font-weight:800;font-size:13.5px;">' + escHtml(o.name || o.term || "") + '</div>' +
+          '<div style="font-size:11.5px;color:var(--text-muted);">' + escHtml((o.description || o.summary || "").slice(0, 32)) + '…</div>' +
+        '</div>';
+      });
+      kList.forEach(function(k, idx) {
+        const term = typeof k === "string" ? k : (k.term || k.name || "");
+        const sum = typeof k === "string" ? "" : (k.summary || k.description || "");
+        bodyHtml += '<div class="entity-box" onclick="openEntityModal('kw',' + idx + ')">' +
+          '<div style="font-size:10.5px;font-weight:800;color:var(--kw-text);">経済用語・指標</div>' +
+          '<div style="font-weight:800;font-size:13.5px;">' + escHtml(term) + '</div>' +
+          (sum ? '<div style="font-size:11.5px;color:var(--text-muted);">' + escHtml(sum.slice(0, 32)) + '…</div>' : '') +
+        '</div>';
+      });
+      bodyHtml += '</div></div>';
+    }
+  }
+
+  // ==========================================
+  // TAB 2: 波及・歴史（何に波及するか / 相関関係 / 歴史）
+  // ==========================================
+  if (currentTab === "connect") {
+    if (Array.isArray(item.spillovers) && item.spillovers.length > 0) {
+      bodyHtml += '<div class="section-card">' +
+        '<h2 class="section-title"><span class="section-title-left">' + ICONS.link + ' <span>1F→2F 波及ルート・因果チェーン</span></span></h2>' +
+        item.spillovers.map(function(c) {
+          return '<div class="connect-box">' +
+            '<h3 class="connect-title">' + ICONS.pin + ' <span>' + escHtml(c.title || "") + '</span></h3>' +
+            (c.chain ? '<div class="connect-law">' + highlightEntities(c.chain, item) + '</div>' : '') +
+            '<p class="connect-detail">' + highlightEntities(c.detail || "", item) + '</p>' +
+            renderW5H1List(c.w5h1, item) +
+            renderCitation(c.source_label, c.source_url, c.fact_type) +
+          '</div>';
+        }).join("") +
+      '</div>';
+    }
+
+    if (Array.isArray(item.correlations) && item.correlations.length > 0) {
+      bodyHtml += '<div class="section-card">' +
+        '<h2 class="section-title"><span class="section-title-left"><span>指標間の相関・逆相関・ねじれ関係</span></span></h2>' +
+        item.correlations.map(function(r) {
+          return '<div class="sub-card">' +
+            '<div class="sub-card-head">' +
+              '<span>' + highlightEntities(r.from || "", item) + '</span>' +
+              '<span class="cat-badge">' + escHtml(r.type || "相関") + '</span>' +
+              '<span>' + highlightEntities(r.to || "", item) + '</span>' +
+            '</div>' +
+            '<div style="font-size:calc(var(--base-font) - 1px);">' + highlightEntities(r.detail || "", item) + '</div>' +
+            renderCitation(r.source_label, r.source_url, r.fact_type) +
+          '</div>';
+        }).join("") +
+      '</div>';
+    }
+
+    if (Array.isArray(item.history_parallels) && item.history_parallels.length > 0) {
+      bodyHtml += '<div class="section-card">' +
+        '<h2 class="section-title"><span class="section-title-left">' + ICONS.clock + ' <span>歴史の鏡（過去の類似局面との比較）</span></span></h2>' +
+        item.history_parallels.map(function(h) {
+          return '<div class="analysis-item">' +
+            '<h3 class="analysis-heading"><span class="analysis-bullet"></span><span>' + escHtml(h.era_event || "") + '</span></h3>' +
+            '<p class="analysis-text">' + highlightEntities(h.lesson || "", item) + '</p>' +
+            renderW5H1List(h.w5h1, item) +
+            renderCitation(h.source_label, h.source_url, "歴史事例") +
+          '</div>';
+        }).join("") +
+      '</div>';
+    }
+
+    if (!bodyHtml) {
+      bodyHtml = '<div class="section-card"><p style="color:var(--text-muted);margin:0;">波及・歴史データはありません。</p></div>';
+    }
+  }
+
+  // ==========================================
+  // TAB 3: 是正・家計（神様の理想vs現実ギャップ / 一般家計の行動 / 記述・クイズ）
+  // ==========================================
+  if (currentTab === "essay") {
+    const ic = item.ideal_correction || null;
+    if (ic && (ic.ideal_goal || ic.reality_landing || ic.gap_reason)) {
+      bodyHtml += '<div class="section-card ideal-card">' +
+        '<h2 class="section-title" style="color:var(--accent);"><span class="section-title-left">' + ICONS.pulse + ' <span>理想のゲーム手法（神様の是正）と現実との乖離</span></span></h2>' +
+        (ic.ideal_goal
+          ? '<div class="connect-box"><div class="connect-title">神様の理想シナリオ（ターゲット・手法・期間）</div><p class="connect-detail">' + highlightEntities(ic.ideal_goal, item) + '</p></div>'
+          : '') +
+        (ic.reality_landing
+          ? '<div class="sub-card"><div class="sub-card-head"><span class="fact-pill">実際の落とし所（現実の着地点）</span></div><div style="font-size:calc(var(--base-font) - 1px);">' + highlightEntities(ic.reality_landing, item) + '</div></div>'
+          : '') +
+        (ic.gap_reason
+          ? '<div class="gap-box"><div class="gap-label">なぜ理想通りにいかないのか（構造ギャップ）</div><div style="font-size:calc(var(--base-font) - 1px);">' + highlightEntities(ic.gap_reason, item) + '</div>' + renderW5H1List(ic.w5h1, item) + '</div>'
+          : '') +
+      '</div>';
+    }
+
+    const hh = item.household_impact || null;
+    if (hh && (hh.reality_check || hh.micro_actions)) {
+      bodyHtml += '<div class="section-card household-card">' +
+        '<h2 class="section-title"><span class="section-title-left">' + ICONS.home + ' <span>一般家計への影響と暮らしの中のミクロ行動</span></span></h2>' +
+        (hh.reality_check
+          ? '<div class="sub-card"><div class="sub-card-head"><span class="stance-mid">家計のリアル（平気か、キツいか）</span></div><div style="font-size:calc(var(--base-font) - 1px);">' + highlightEntities(hh.reality_check, item) + '</div></div>'
+          : '') +
+        (Array.isArray(hh.micro_actions) && hh.micro_actions.length > 0
+          ? '<div style="margin-top:8px;"><div style="font-size:12.5px;font-weight:800;margin-bottom:6px;color:var(--primary);">個人がとるべき具体的行動（ミクロ防衛策）</div>' +
+            hh.micro_actions.map(function(act) {
+              return '<div class="sub-card"><div style="font-size:calc(var(--base-font) - 1px);">' + highlightEntities(act, item) + '</div></div>';
+            }).join("") + '</div>'
+          : '') +
+        renderW5H1List(hh.w5h1, item) +
+      '</div>';
+    }
+
+    const essay = item.essay || null;
+    if (essay) {
+      const subQs = Array.isArray(essay.sub_questions) ? essay.sub_questions : [];
+      const mainQ = essay.main_question || null;
+      const deepPt = essay.deep_point || null;
+      const eKws = Array.isArray(essay.keywords) ? essay.keywords : [];
+
+      bodyHtml += '<div class="section-card">' +
+        '<h2 class="section-title"><span class="section-title-left">' + ICONS.pen + ' <span>思考整理・総合記述演習（小問＋本問）</span></span></h2>';
+
+      subQs.forEach(function(sq, idx) {
+        bodyHtml += '<div class="essay-block">' +
+          '<div class="essay-label">' + escHtml(sq.label || ("小問" + (idx + 1))) + '</div>' +
+          '<p class="essay-prompt">' + escHtml(sq.prompt || "") + '</p>' +
+          '<button type="button" class="toggle-btn" onclick="toggleDrawer('sq_' + idx + '', this)">' +
+            '<span>模範解答を見る</span>' +
+            '<span class="arrow">▼ 開く</span>' +
+          '</button>' +
+          '<div class="answer-drawer" id="sq_' + idx + '">' + highlightEntities(sq.answer || "", item) + '</div>' +
+        '</div>';
+      });
+
+      if (mainQ && (mainQ.prompt || mainQ.answer)) {
+        bodyHtml += '<div class="essay-block main-essay">' +
+          '<div class="essay-label">' + escHtml(mainQ.label || "総合考察（800字想定）") + '</div>' +
+          '<p class="essay-prompt">' + escHtml(mainQ.prompt || "") + '</p>' +
+          '<button type="button" class="toggle-btn" onclick="toggleDrawer('main_q', this)">' +
+            '<span>本問の完全模範解答を見る</span>' +
+            '<span class="arrow">▼ 開く</span>' +
+          '</button>' +
+          '<div class="answer-drawer" id="main_q">' + highlightEntities(mainQ.answer || "", item) + '</div>' +
+        '</div>';
+      }
+
+      if (eKws.length > 0) {
+        bodyHtml += '<h3 style="font-size:13px;font-weight:800;margin:12px 0 6px;display:flex;align-items:center;gap:5px;color:var(--primary);">' +
+          ICONS.key + ' <span>重要経済ターム（タップで後で検索へ追加）</span>' +
+        '</h3>' +
+        '<div class="keyword-list">' +
+          eKws.map(function(k) {
+            return '<span class="kw-tag" onclick="quickAddLookup('' + escHtml(k) + '')">' + escHtml(k) + '</span>';
+          }).join("") +
+        '</div>';
+      }
+
+      if (deepPt && (deepPt.title || deepPt.example)) {
+        bodyHtml += '<div class="deep-point-box">' +
+          '<h4 class="deep-point-title">' + ICONS.bulb + ' <span>反例・トレードオフ視点：' + escHtml(deepPt.title || "") + '</span></h4>' +
+          '<p class="deep-point-text">' + highlightEntities(deepPt.example || "", item) + '</p>' +
+        '</div>';
+      }
+
+      bodyHtml += '</div>';
+    }
+
+    if (Array.isArray(item.quizzes) && item.quizzes.length > 0) {
+      bodyHtml += '<div class="section-card">' +
+        '<h2 class="section-title"><span class="section-title-left"><span>経済学・金融リテラシークイズ</span></span></h2>' +
+        item.quizzes.map(function(qz, qIdx) {
+          return '<div class="sub-card" id="quizBox_' + qIdx + '">' +
+            '<div class="sub-card-head">' +
+              '<span class="cat-badge">' + escHtml(qz.field || "経済学") + '</span>' +
+              '<span>' + escHtml(qz.question || "") + '</span>' +
+            '</div>' +
+            '<div class="quiz-options">' +
+              (qz.options || []).map(function(opt, oIdx) {
+                return '<button type="button" class="quiz-opt-btn" onclick="answerQuiz(' + qIdx + ',' + oIdx + ',this)">' + escHtml(opt) + '</button>';
+              }).join("") +
+            '</div>' +
+            '<div class="quiz-exp" id="quizExp_' + qIdx + '">' +
+              '<strong>解説：</strong>' + highlightEntities(qz.explanation || "", item) +
+              renderCitation(qz.source_label, qz.source_url, null) +
+            '</div>' +
+          '</div>';
+        }).join("") +
+      '</div>';
+    }
+
+    if (!bodyHtml) {
+      bodyHtml = '<div class="section-card"><p style="color:var(--text-muted);margin:0;">是正・家計・演習データはありません。</p></div>';
+    }
+  }
+
+  // ==========================================
+  // TAB 4: 展望・取材（今後どうなるか / 最重要vsノイズ / 現場取材カンペ）
+  // ==========================================
+  if (currentTab === "journalism") {
+    const out = item.outlook || null;
+    if (out && (out.short_term || out.mid_term || out.long_term || out.signal_vs_noise)) {
+      bodyHtml += '<div class="section-card">' +
+        '<h2 class="section-title"><span class="section-title-left">' + ICONS.clock + ' <span>今後の展望（時間軸別シナリオ＆注目指標）</span></span></h2>' +
+        (out.short_term
+          ? '<div class="sub-card"><div class="sub-card-head"><span class="stance-lose">短期（〜3ヶ月）</span></div><div style="font-size:calc(var(--base-font) - 1px);">' + highlightEntities(out.short_term, item) + '</div></div>'
+          : '') +
+        (out.mid_term
+          ? '<div class="sub-card"><div class="sub-card-head"><span class="stance-mid">中期（3〜12ヶ月）</span></div><div style="font-size:calc(var(--base-font) - 1px);">' + highlightEntities(out.mid_term, item) + '</div></div>'
+          : '') +
+        (out.long_term
+          ? '<div class="sub-card"><div class="sub-card-head"><span class="stance-win">長期（1年以上・構造定着）</span></div><div style="font-size:calc(var(--base-font) - 1px);">' + highlightEntities(out.long_term, item) + '</div></div>'
+          : '') +
+        (out.signal_vs_noise
+          ? '<div class="gap-box"><div class="gap-label">最重要シグナル vs 気にしなくていいノイズ</div><div style="font-size:calc(var(--base-font) - 1px);">' + highlightEntities(out.signal_vs_noise, item) + '</div></div>'
+          : '') +
+        renderW5H1List(out.w5h1, item) +
+      '</div>';
+    }
+
+    const j = item.journalism || {};
+    const prep = Array.isArray(j.prep) ? j.prep : [];
+    const policy = j.policy || "";
+    const ortho = Array.isArray(j.ortho_questions) ? j.ortho_questions : [];
+    const deepQ = Array.isArray(j.deep_questions) ? j.deep_questions : [];
+
+    if (prep.length > 0 || policy || ortho.length > 0 || deepQ.length > 0) {
+      bodyHtml += '<div style="display:flex;justify-content:flex-end;margin-bottom:8px;">' +
+        '<button type="button" class="std-btn primary" onclick="copyJournalismNotes(this)">' +
+          ICONS.copy + ' <span>現場ヒアリングメモを一括コピー</span>' +
+        '</button>' +
+      '</div>';
+    }
+
+    if (prep.length > 0 || policy) {
+      bodyHtml += '<div class="section-card">' +
+        '<h2 class="section-title"><span class="section-title-left">' + ICONS.book + ' <span>現場取材・統計確認メモ（建設・インフラ・企業動向）</span></span></h2>';
+      if (prep.length > 0) {
+        bodyHtml += '<h3 style="font-size:13px;font-weight:800;margin:0 0 6px;">確認すべき一次統計・業界データ</h3>' +
+          '<ul class="prep-list">' + prep.map(function(p) { return '<li>' + highlightEntities(p, item) + '</li>'; }).join("") + '</ul>';
+      }
+      if (policy) {
+        bodyHtml += '<h3 style="font-size:13px;font-weight:800;margin:12px 0 6px;">実体経済への波及チェック視点</h3>' +
+          '<div class="policy-box">' + highlightEntities(policy, item) + '</div>';
+      }
+      bodyHtml += '</div>';
+    }
+
+    if (ortho.length > 0) {
+      bodyHtml += '<div class="section-card">' +
+        '<h2 class="section-title"><span class="section-title-left">' + ICONS.mic + ' <span>基本ヒアリング質問（意図常時表示）</span></span></h2>' +
+        ortho.map(function(oq) {
+          const qStr = oq.q || oq.question || "";
+          return '<div class="q-card">' +
+            '<p class="q-text">Q. ' + highlightEntities(qStr, item) + '</p>' +
+            '<div class="intent-always-box"><strong>意図：</strong>' + highlightEntities(oq.intent || "", item) + '</div>' +
+          '</div>';
+        }).join("") +
+      '</div>';
+    }
+
+    if (deepQ.length > 0) {
+      bodyHtml += '<div class="section-card">' +
+        '<h2 class="section-title"><span class="section-title-left">' + ICONS.flame + ' <span>深掘り・価格転嫁とボトルネック質問（意図常時表示）</span></span></h2>' +
+        deepQ.map(function(dq) {
+          const qStr = dq.q || dq.question || "";
+          return '<div class="q-card deep">' +
+            '<p class="q-text">Q. ' + highlightEntities(qStr, item) + '</p>' +
+            '<div class="intent-always-box"><strong>意図：</strong>' + highlightEntities(dq.intent || "", item) + '</div>' +
+          '</div>';
+        }).join("") +
+      '</div>';
+    }
+
+    if (!bodyHtml) {
+      bodyHtml = '<div class="section-card"><p style="color:var(--text-muted);margin:0;">展望・取材データはありません。</p></div>';
+    }
+  }
+
+  // Bottom Next/Prev Card Navigation
+  const bottomNavHtml =
+    '<div class="next-article-bar">' +
+      '<button type="button" class="std-btn" onclick="' + prevBtnAction + '" ' + (!prevBtnAction ? "disabled" : "") + '>' +
+        ICONS.chevLeft + ' <span>' + escHtml(prevIdx !== null ? "前のカードへ" : (prevGenreInfo ? prevGenreInfo.genre + "へ" : "前のカードへ")) + '</span>' +
+      '</button>' +
+      '<button type="button" class="std-btn primary" onclick="' + nextBtnAction + '" ' + (!nextBtnAction ? "disabled" : "") + '>' +
+        '<span>' + escHtml(nextIdx !== null ? "次のカードへ進む" : (nextGenreInfo ? nextGenreInfo.genre + "へ" : "次のカードへ進む")) + '</span> ' + ICONS.chevRight +
+      '</button>' +
+    '</div>';
+
+  const bannerHtml = lastImportBanner
+    ? '<div style="background:var(--win-bg);color:var(--win-text);border:1px solid #16a34a;border-radius:10px;padding:9px 12px;margin-bottom:10px;font-size:12px;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:8px;">' +
+        '<span>' + escHtml(lastImportBanner) + '</span>' +
+        '<button type="button" style="background:none;border:none;color:inherit;font-weight:900;cursor:pointer;font-size:14px;" onclick="lastImportBanner=''; renderMain();">×</button>' +
+      '</div>'
+    : '';
+
+  main.innerHTML = bannerHtml + heroHtml + bodyHtml + bottomNavHtml;
+}
+
+function copyJournalismNotes(btn) {
+  const deck = getActiveDeck();
+  const item = getActiveItem();
+  if (!deck || !item) return;
+  const j = item.journalism || {};
+  const prep = Array.isArray(j.prep) ? j.prep : [];
+  const policy = j.policy || "";
+  const ortho = Array.isArray(j.ortho_questions) ? j.ortho_questions : [];
+  const deepQ = Array.isArray(j.deep_questions) ? j.deep_questions : [];
+
+  let lines = [];
+  lines.push("【" + (deck.date || "") + " " + normalizeGenreName(deck.genre) + "】" + (item.title || ""));
+  if (policy) lines.push("
+■ 実体経済への波及チェック視点
+" + policy);
+  if (prep.length > 0) {
+    lines.push("
+■ 確認すべき一次統計・データ");
+    prep.forEach(function(p) { lines.push("・" + p); });
+  }
+  if (ortho.length > 0) {
+    lines.push("
+■ 基本ヒアリング質問");
+    ortho.forEach(function(q, i) {
+      lines.push((i + 1) + ". " + (q.q || q.question || ""));
+      if (q.intent) lines.push("   （意図：" + q.intent + "）");
+    });
+  }
+  if (deepQ.length > 0) {
+    lines.push("
+■ 深掘り・ボトルネック質問");
+    deepQ.forEach(function(q, i) {
+      lines.push((i + 1) + ". " + (q.q || q.question || ""));
+      if (q.intent) lines.push("   （意図：" + q.intent + "）");
+    });
+  }
+
+  const text = lines.join("
+");
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function() {
+      const orig = btn.innerHTML;
+      btn.innerHTML = '<span>✓ コピーしました</span>';
+      setTimeout(function() { btn.innerHTML = orig; }, 1600);
+    });
+  } else {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    document.body.removeChild(ta);
+    btn.innerHTML = '<span>✓ コピーしました</span>';
+  }
+}
+
+// ==========================================
+// 5. Tab 5: Look Up Later List
+// ==========================================
+function addLookupWord(word, catOverride) {
+  const clean = String(word || "").trim();
+  if (!clean) return;
+  const deck = getActiveDeck();
+  const item = getActiveItem();
+  const today = (deck && deck.date) ? deck.date : new Date().toISOString().slice(0, 10);
+  const cat = catOverride || (deck && normalizeGenreName(deck.genre)) || (item && item.category) || "全体総括・相関";
+
+  const existing = lookupList.find(function(x) { return x.word.toLowerCase() === clean.toLowerCase(); });
+  if (existing) {
+    existing.updatedAt = Date.now();
+    saveLookup();
+    return;
+  }
+
+  lookupList.unshift({
+    id: "lk_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+    word: clean,
+    date: today,
+    category: cat,
+    searchCount: 0,
+    createdAt: Date.now(),
+    updatedAt: Date.now()
+  });
+  saveLookup();
+}
+
+function quickAddLookup(word) {
+  addLookupWord(word);
+  const prev = document.getElementById("selectionPreviewText");
+  const bar = document.getElementById("selectionBar");
+  if (prev && bar) {
+    prev.textContent = "追加済み: 「" + word + "」";
+    bar.classList.add("show");
+    setTimeout(function() {
+      if (!pendingSelection) bar.classList.remove("show");
+    }, 1500);
+  }
+}
+
+function triggerLookupSearch(id) {
+  const entry = lookupList.find(function(x) { return x.id === id; });
+  if (!entry) return;
+  entry.searchCount = (entry.searchCount || 0) + 1;
+  entry.updatedAt = Date.now();
+  saveLookup();
+  if (currentTab === "lookup") renderMain();
+  window.open("https://www.google.com/search?q=" + encodeURIComponent(entry.word), "_blank", "noopener,noreferrer");
+}
+
+function deleteLookupEntry(id) {
+  lookupList = lookupList.filter(function(x) { return x.id !== id; });
+  saveLookup();
+  if (currentTab === "lookup") renderMain();
+}
+
+function manualAddLookupFromTab() {
+  const inp = document.getElementById("lkManualInput");
+  const catSel = document.getElementById("lkManualCat");
+  if (!inp || !inp.value.trim()) return;
+  addLookupWord(inp.value, catSel ? catSel.value : "全体総括・相関");
+  inp.value = "";
+  renderMain();
+}
+
+function renderLookupTab(container) {
+  const cats = Array.from(new Set(lookupList.map(function(x) { return x.category; }).filter(Boolean)));
+  const dates = Array.from(new Set(lookupList.map(function(x) { return x.date; }).filter(Boolean))).sort().reverse();
+
+  let list = lookupList.slice();
+  if (lookupFilterStatus === "unsearched") list = list.filter(function(x) { return (x.searchCount || 0) === 0; });
+  if (lookupFilterStatus === "searched") list = list.filter(function(x) { return (x.searchCount || 0) >= 1; });
+  if (lookupFilterCategory !== "all") list = list.filter(function(x) { return x.category === lookupFilterCategory; });
+  if (lookupFilterDate !== "all") list = list.filter(function(x) { return x.date === lookupFilterDate; });
+
+  list.sort(function(a, b) {
+    if (lookupSortBy === "count_desc") return (b.searchCount || 0) - (a.searchCount || 0) || (b.createdAt - a.createdAt);
+    if (lookupSortBy === "count_asc") return (a.searchCount || 0) - (b.searchCount || 0) || (b.createdAt - a.createdAt);
+    if (lookupSortBy === "date_desc") return (b.date || "").localeCompare(a.date || "") || (b.createdAt - a.createdAt);
+    return (b.createdAt || 0) - (a.createdAt || 0);
+  });
+
+  let html = '<div class="section-card">' +
+    '<h2 class="section-title"><span class="section-title-left"><span>後で調べる経済用語リスト（タップで即Google検索）</span></span><span style="font-size:12px;color:var(--text-muted);">全' + lookupList.length + '語</span></h2>' +
+    '<div class="form-row">' +
+      '<input type="text" id="lkManualInput" class="std-input" placeholder="用語・指標名を手入力して追加..." onkeydown="if(event.key==='Enter') manualAddLookupFromTab()">' +
+      '<select id="lkManualCat" class="std-select" style="flex:0 0 auto;">' +
+        GENRE_ORDER.map(function(g) { return '<option value="' + escHtml(g) + '">' + escHtml(g) + '</option>'; }).join("") +
+        '<option value="その他">その他</option>' +
+      '</select>' +
+      '<button type="button" class="std-btn primary" onclick="manualAddLookupFromTab()">追加</button>' +
+    '</div>' +
+    '<div class="form-row">' +
+      '<select class="std-select" onchange="lookupFilterStatus=this.value; renderMain();">' +
+        '<option value="all" ' + (lookupFilterStatus === "all" ? "selected" : "") + '>すべて</option>' +
+        '<option value="unsearched" ' + (lookupFilterStatus === "unsearched" ? "selected" : "") + '>未検索のみ (0回)</option>' +
+        '<option value="searched" ' + (lookupFilterStatus === "searched" ? "selected" : "") + '>検索済み (1回以上)</option>' +
+      '</select>' +
+      '<select class="std-select" onchange="lookupFilterCategory=this.value; renderMain();">' +
+        '<option value="all">全カテゴリ</option>' +
+        cats.map(function(c) { return '<option value="' + escHtml(c) + '" ' + (lookupFilterCategory === c ? "selected" : "") + '>' + escHtml(c) + '</option>'; }).join("") +
+      '</select>' +
+      '<select class="std-select" onchange="lookupFilterDate=this.value; renderMain();">' +
+        '<option value="all">全日付</option>' +
+        dates.map(function(d) { return '<option value="' + escHtml(d) + '" ' + (lookupFilterDate === d ? "selected" : "") + '>' + escHtml(d) + '</option>'; }).join("") +
+      '</select>' +
+      '<select class="std-select" onchange="lookupSortBy=this.value; renderMain();">' +
+        '<option value="newest" ' + (lookupSortBy === "newest" ? "selected" : "") + '>追加順（新しい順）</option>' +
+        '<option value="count_desc" ' + (lookupSortBy === "count_desc" ? "selected" : "") + '>検索回数（多い順）</option>' +
+        '<option value="count_asc" ' + (lookupSortBy === "count_asc" ? "selected" : "") + '>検索回数（少ない順）</option>' +
+        '<option value="date_desc" ' + (lookupSortBy === "date_desc" ? "selected" : "") + '>日付順</option>' +
+      '</select>' +
+    '</div>';
+
+  if (list.length === 0) {
+    html += '<p style="font-size:13px;color:var(--text-muted);margin:8px 0 0;">該当する語句はありません。</p>';
+  } else {
+    html += list.map(function(entry) {
+      const cnt = entry.searchCount || 0;
+      return '<div class="lookup-row">' +
+        '<div class="lookup-link" onclick="triggerLookupSearch('' + escHtml(entry.id) + '')">' +
+          '<div class="lookup-word">' + escHtml(entry.word) + '</div>' +
+          '<div class="lookup-meta">' + escHtml(entry.date || "") + ' ・ ' + escHtml(entry.category || "") + '</div>' +
+        '</div>' +
+        '<span class="count-badge ' + (cnt === 0 ? "zero" : "") + '">×' + cnt + '</span>' +
+        '<button type="button" class="std-btn danger" style="padding:5px 8px;font-size:11.5px;" onclick="deleteLookupEntry('' + escHtml(entry.id) + '')">削除</button>' +
+      '</div>';
+    }).join("");
+  }
+
+  html += '</div>';
+  container.innerHTML = html;
+}
+
+// ==========================================
+// 6. Tab 6: JSON Import, Batch/Deck Delete & PC Sync
+// ==========================================
+function extractJsonFromText(rawText) {
+  let text = String(rawText || "").replace(/^﻿/, "").trim();
+  if (!text) throw new Error("入力が空です");
+  const fence = text.match(/```(?:json)?\s*([\s\S]*?)\s*```/i);
+  if (fence && fence[1]) text = fence[1].trim();
+  try {
+    return JSON.parse(text);
+  } catch (err) {
+    const fObj = text.indexOf("{");
+    const fArr = text.indexOf("[");
+    let s = -1, e = -1;
+    if (fObj !== -1 && (fArr === -1 || fObj < fArr)) {
+      s = fObj;
+      e = text.lastIndexOf("}");
+    } else if (fArr !== -1) {
+      s = fArr;
+      e = text.lastIndexOf("]");
+    }
+    if (s !== -1 && e > s) {
+      return JSON.parse(text.slice(s, e + 1));
+    }
+    throw err;
+  }
+}
+
+function findAutoMergeBatchId(dateStr, slotStr, incomingGenres) {
+  const hasSummary = incomingGenres.some(function(g) { return normalizeGenreName(g) === "全体総括・相関"; });
+  if (hasSummary) return null;
+
+  sortDecksDesc();
+  const candidates = allDecks.filter(function(d) {
+    return String(d.date || "") === String(dateStr || "") && String(d.slot || "") === String(slotStr || "");
+  });
+  if (candidates.length === 0) return null;
+
+  const batchIds = Array.from(new Set(candidates.map(function(d) { return getBatchKey(d); })));
+  for (let i = 0; i < batchIds.length; i++) {
+    const bk = batchIds[i];
+    const batchDecks = candidates.filter(function(d) { return getBatchKey(d) === bk; });
+    const existingGenres = new Set(batchDecks.map(function(d) { return normalizeGenreName(d.genre); }));
+    const overlap = incomingGenres.some(function(g) { return existingGenres.has(normalizeGenreName(g)); });
+    if (!overlap) {
+      return bk;
+    }
+  }
+  return null;
+}
+
+function expandObjectToDecks(obj, hint, allowAutoMerge) {
+  if (!obj || typeof obj !== "object") return [];
+  const today = new Date().toISOString().slice(0, 10);
+  const dateStr = String(obj.date || today);
+  const slotStr = String(obj.slot || "");
+  const nowTs = Date.now();
+
+  if (obj.genres && typeof obj.genres === "object" && !Array.isArray(obj.genres)) {
+    const validKeys = Object.keys(obj.genres).filter(function(k) {
+      return Array.isArray(obj.genres[k]) && obj.genres[k].length > 0;
+    });
+    if (validKeys.length === 0) return [];
+    const normGenres = validKeys.map(normalizeGenreName);
+    const mergedBatchId = allowAutoMerge ? findAutoMergeBatchId(dateStr, slotStr, normGenres) : null;
+    const baseId = mergedBatchId || (dateStr + "_" + (slotStr || "batch") + "_" + nowTs + "_" + (hint || 0));
+
+    return validKeys.map(function(gKey) {
+      const normG = normalizeGenreName(gKey);
+      return {
+        batch_id: baseId,
+        deck_id: baseId + "__" + normG,
+        imported_at: nowTs,
+        date: dateStr,
+        slot: slotStr,
+        genre: normG,
+        title: String(obj.title || (dateStr + " " + slotStr)) + " [" + normG + "]",
+        items: obj.genres[gKey],
+        _wasMerged: Boolean(mergedBatchId)
+      };
+    });
+  }
+
+  let items = null;
+  if (Array.isArray(obj.items)) items = obj.items;
+  else if (Array.isArray(obj.cards)) items = obj.cards;
+  else if (Array.isArray(obj.articles)) items = obj.articles;
+  else if (obj.title && (obj.summary || obj.deep_analysis || obj.ideal_correction)) items = [obj];
+
+  if (!Array.isArray(items) || items.length === 0) return [];
+
+  const grouped = new Map();
+  items.forEach(function(it) {
+    if (!it || typeof it !== "object") return;
+    const itemGenre = normalizeGenreName(it.genre || obj.genre || "全体総括・相関");
+    if (!grouped.has(itemGenre)) grouped.set(itemGenre, []);
+    grouped.get(itemGenre).push(it);
+  });
+
+  const normGenres = Array.from(grouped.keys());
+  const mergedBatchId = allowAutoMerge ? findAutoMergeBatchId(dateStr, slotStr, normGenres) : null;
+  const baseId = mergedBatchId || (dateStr + "_" + (slotStr || "batch") + "_" + nowTs + "_" + (hint || 0));
+
+  const resultDecks = [];
+  grouped.forEach(function(gItems, normG) {
+    resultDecks.push({
+      batch_id: baseId,
+      deck_id: baseId + "__" + normG,
+      imported_at: nowTs,
+      date: dateStr,
+      slot: slotStr,
+      genre: normG,
+      title: String(obj.title || (dateStr + " " + slotStr + " " + normG)).trim(),
+      items: gItems,
+      _wasMerged: Boolean(mergedBatchId)
+    });
+  });
+
+  return resultDecks;
+}
+
+function upsertDeck(deck) {
+  if (!deck || !Array.isArray(deck.items) || deck.items.length === 0) return;
+  const cleanDeck = Object.assign({}, deck);
+  delete cleanDeck._wasMerged;
+  const idx = allDecks.findIndex(function(d) { return d.deck_id === cleanDeck.deck_id; });
+  if (idx >= 0) allDecks[idx] = cleanDeck;
+  else allDecks.push(cleanDeck);
+}
+
+function resetTransientUiOnDatasetChange() {
+  allExpanded = false;
+  armedDeleteKey = "";
+  pendingSelection = "";
+  updateExpandBtnLabel();
+  const bar = document.getElementById("selectionBar");
+  if (bar) bar.classList.remove("show");
+  closeEntityModal();
+  closeOverviewModal();
+}
+
+function selectPreferredAfterIngest(newDecks) {
+  sortDecksDesc();
+  saveDecks();
+  resetTransientUiOnDatasetChange();
+  if (!newDecks || newDecks.length === 0) return;
+
+  const targetBatch = getBatchKey(newDecks[0]);
+  const batchAllDecks = allDecks.filter(function(d) { return getBatchKey(d) === targetBatch; });
+  const batchGenres = batchAllDecks.map(function(d) { return normalizeGenreName(d.genre); });
+  const addedGenres = newDecks.map(function(d) { return normalizeGenreName(d.genre); });
+  const wasMerged = newDecks.some(function(d) { return d._wasMerged; });
+
+  const d0 = newDecks[0];
+  const labelHead = (d0.date || "") + (d0.slot ? " " + d0.slot : "");
+  if (wasMerged) {
+    lastImportBanner = "✓ 【" + labelHead + "】に後半カテゴリ（" + addedGenres.join("・") + "）を自動統合しました（計 " + batchGenres.length + "/5カテゴリ揃い）";
+  } else if (batchGenres.length < 5) {
+    lastImportBanner = "✓ 新規回【" + labelHead + "】を登録しました（" + addedGenres.join("・") + " / " + batchGenres.length + "カテゴリ）。同日・同時間帯の後半JSONを読み込むと自動で統合されます。";
+  } else {
+    lastImportBanner = "✓ 新規回【" + labelHead + "】を全5カテゴリ一括で登録しました。";
+  }
+
+  const preferredDeck =
+    batchAllDecks.find(function(d) { return normalizeGenreName(d.genre) === "全体総括・相関"; }) ||
+    newDecks[0];
+
+  activeDeckId = preferredDeck.deck_id;
+  activeBatchId = targetBatch;
+  activeGenre = normalizeGenreName(preferredDeck.genre);
+  currentCardIndex = 0;
+  safeSet(STORAGE_KEYS.ACTIVE_DECK, activeDeckId);
+  safeSet(STORAGE_KEYS.ACTIVE_BATCH, activeBatchId);
+  safeSet(STORAGE_KEYS.ACTIVE_GENRE, activeGenre);
+}
+
+function ingestPayload(payload) {
+  if (!payload) throw new Error("空のデータです");
+
+  if (payload.backup_version && Array.isArray(payload.decks)) {
+    let added = [];
+    payload.decks.forEach(function(d, i) {
+      const list = expandObjectToDecks(d, i, false);
+      list.forEach(function(nd) { upsertDeck(nd); added.push(nd); });
+    });
+    if (Array.isArray(payload.clips)) {
+      payload.clips.forEach(function(cl) {
+        if (!cl || !cl.clip_id) return;
+        if (!clippedArticles.some(function(x) { return x.clip_id === cl.clip_id; })) {
+          clippedArticles.push(cl);
+        }
+      });
+      saveClips();
+    }
+    if (Array.isArray(payload.lookup)) {
+      payload.lookup.forEach(function(lk) {
+        if (!lk || !lk.word) return;
+        const ex = lookupList.find(function(x) { return x.word.toLowerCase() === lk.word.toLowerCase(); });
+        if (!ex) lookupList.push(lk);
+        else ex.searchCount = Math.max(ex.searchCount || 0, lk.searchCount || 0);
+      });
+      saveLookup();
+    }
+    selectPreferredAfterIngest(added.length > 0 ? added : allDecks);
+    return;
+  }
+
+  if (Array.isArray(payload)) {
+    if (payload.length === 0) throw new Error("配列が空です");
+    const first = payload[0];
+    if (first && (Array.isArray(first.items) || Array.isArray(first.cards) || first.genres)) {
+      let added = [];
+      payload.forEach(function(d, i) {
+        const list = expandObjectToDecks(d, i, true);
+        list.forEach(function(nd) { upsertDeck(nd); added.push(nd); });
+      });
+      if (added.length === 0) throw new Error("有効なデッキが見つかりませんでした");
+      selectPreferredAfterIngest(added);
+      return;
+    } else {
+      const list = expandObjectToDecks({ items: payload }, 0, true);
+      if (list.length === 0) throw new Error("カード配列を認識できませんでした");
+      list.forEach(upsertDeck);
+      selectPreferredAfterIngest(list);
+      return;
+    }
+  }
+
+  const list = expandObjectToDecks(payload, 0, true);
+  if (list.length > 0) {
+    list.forEach(upsertDeck);
+    selectPreferredAfterIngest(list);
+    return;
+  }
+
+  throw new Error("対応していないJSON構造です（items配列またはgenresオブジェクトを含むJSONを指定してください）");
+}
+
+function handleJsonFileUpload(event) {
+  const files = Array.from(event.target.files || []);
+  if (files.length === 0) return;
+  let done = 0;
+  let errMsg = "";
+  files.forEach(function(f) {
+    const reader = new FileReader();
+    reader.onload = function(ev) {
+      try {
+        const parsed = extractJsonFromText(ev.target.result);
+        ingestPayload(parsed);
+      } catch (e) {
+        errMsg = f.name + ": " + e.message;
+      }
+      done++;
+      if (done === files.length) {
+        event.target.value = "";
+        if (errMsg) {
+          alert("読込エラー: " + errMsg);
+        } else {
+          currentTab = "analysis";
+          syncBottomTabActive();
+          renderAll();
+        }
+      }
+    };
+    reader.readAsText(f, "UTF-8");
+  });
+}
+
+function handlePastedJsonSubmit() {
+  const ta = document.getElementById("dataJsonTextarea");
+  if (!ta || !ta.value.trim()) return;
+  try {
+    const parsed = extractJsonFromText(ta.value);
+    ingestPayload(parsed);
+    ta.value = "";
+    currentTab = "analysis";
+    syncBottomTabActive();
+    renderAll();
+  } catch (e) {
+    alert("JSON解析エラー: " + e.message);
+  }
+}
+
+function selectSavedDeck(deckId) {
+  const deck = allDecks.find(function(d) { return d.deck_id === deckId; });
+  if (!deck) return;
+  resetTransientUiOnDatasetChange();
+  activeDeckId = deck.deck_id;
+  activeBatchId = getBatchKey(deck);
+  activeGenre = normalizeGenreName(deck.genre);
+  currentCardIndex = 0;
+  safeSet(STORAGE_KEYS.ACTIVE_DECK, activeDeckId);
+  safeSet(STORAGE_KEYS.ACTIVE_BATCH, activeBatchId);
+  safeSet(STORAGE_KEYS.ACTIVE_GENRE, activeGenre);
+  currentTab = "analysis";
+  syncBottomTabActive();
+  renderAll();
+}
+
+function handleArmOrDeleteBatch(batchKey) {
+  const key = "batch:" + batchKey;
+  if (armedDeleteKey !== key) {
+    armedDeleteKey = key;
+    renderMain();
+    return;
+  }
+  armedDeleteKey = "";
+  allDecks = allDecks.filter(function(d) { return getBatchKey(d) !== batchKey; });
+  saveDecks();
+  if (!allDecks.some(function(d) { return d.deck_id === activeDeckId; })) {
+    activeDeckId = allDecks[0] ? allDecks[0].deck_id : "";
+    safeSet(STORAGE_KEYS.ACTIVE_DECK, activeDeckId);
+  }
+  renderAll();
+}
+
+function handleArmOrDeleteSingleDeck(deckId) {
+  const key = "deck:" + deckId;
+  if (armedDeleteKey !== key) {
+    armedDeleteKey = key;
+    renderMain();
+    return;
+  }
+  armedDeleteKey = "";
+  allDecks = allDecks.filter(function(d) { return d.deck_id !== deckId; });
+  saveDecks();
+  if (activeDeckId === deckId) {
+    activeDeckId = allDecks[0] ? allDecks[0].deck_id : "";
+    safeSet(STORAGE_KEYS.ACTIVE_DECK, activeDeckId);
+  }
+  renderAll();
+}
+
+function handleArmOrWipeAllDecks() {
+  const key = "wipe_all";
+  if (armedDeleteKey !== key) {
+    armedDeleteKey = key;
+    renderMain();
+    return;
+  }
+  armedDeleteKey = "";
+  allDecks = [];
+  activeDeckId = "";
+  saveDecks();
+  safeSet(STORAGE_KEYS.ACTIVE_DECK, "");
+  renderAll();
+}
+
+function exportFullBackup() {
+  const payload = {
+    backup_version: 1,
+    exported_at: new Date().toISOString(),
+    decks: allDecks,
+    clips: clippedArticles,
+    lookup: lookupList
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "market_deck_backup_" + new Date().toISOString().slice(0, 10) + ".json";
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+function renderDataTab(container) {
+  const totalCards = allDecks.reduce(function(acc, d) { return acc + (Array.isArray(d.items) ? d.items.length : 0); }, 0);
+  const q = deckSearchQuery.trim().toLowerCase();
+  const filteredDecks = q
+    ? allDecks.filter(function(d) {
+        const hay = [d.date, d.slot, d.genre, d.title].concat((d.items || []).map(function(it) { return (it.topic_label || "") + " " + (it.title || ""); })).join(" ").toLowerCase();
+        return hay.indexOf(q) !== -1;
+      })
+    : allDecks;
+
+  const batchMap = new Map();
+  filteredDecks.forEach(function(d) {
+    const bk = getBatchKey(d);
+    if (!batchMap.has(bk)) {
+      batchMap.set(bk, {
+        batchKey: bk,
+        date: d.date || "",
+        slot: d.slot || "",
+        decks: []
+      });
+    }
+    batchMap.get(bk).decks.push(d);
+  });
+
+  const isWipeArmed = armedDeleteKey === "wipe_all";
+
+  let html =
+    (lastImportBanner
+      ? '<div style="background:var(--win-bg);color:var(--win-text);border:1px solid #16a34a;border-radius:10px;padding:9px 12px;margin-bottom:10px;font-size:12px;font-weight:700;">' + escHtml(lastImportBanner) + '</div>'
+      : '') +
+    '<div class="section-card">' +
+      '<h2 class="section-title"><span class="section-title-left">' + ICONS.db + ' <span>市況JSON読み込み（2段階自動統合対応）</span></span></h2>' +
+      '<p style="font-size:12px;color:var(--text-muted);margin:0 0 10px 0;">同じ日付・時間帯の後半カテゴリJSON（金属・穀物／2F日本株／是正・家計）を読み込むと、自動的に同じ回へ統合されます。</p>' +
+      '<div class="form-row">' +
+        '<label class="std-btn primary" style="cursor:pointer;">JSONファイル選択<input type="file" accept=".json,application/json,text/plain" multiple style="display:none;" onchange="handleJsonFileUpload(event)"></label>' +
+        '<button type="button" class="std-btn" onclick="exportFullBackup()">PC連携出力 (' + allDecks.length + '件 / ★' + clippedArticles.length + ')</button>' +
+      '</div>' +
+      '<textarea id="dataJsonTextarea" class="std-textarea" placeholder='{"date": "2026-12-03", "slot": "夕方", "genres": {"全体総括・相関": [...], "1F：為替・エネルギー": [...]}}'></textarea>' +
+      '<div class="form-row">' +
+        '<button type="button" class="std-btn primary" style="flex:1;" onclick="handlePastedJsonSubmit()">貼り付けJSONを取り込む</button>' +
+        '<button type="button" class="std-btn" onclick="document.getElementById('dataJsonTextarea').value=''">クリア</button>' +
+      '</div>' +
+    '</div>' +
+    '<div class="section-card">' +
+      '<h2 class="section-title">' +
+        '<span class="section-title-left"><span>蓄積済み市況データ一覧（回・カテゴリ別）</span></span>' +
+        '<span style="font-size:11.5px;color:var(--text-muted);">' + batchMap.size + '回分 / ' + totalCards + 'カード</span>' +
+      '</h2>' +
+      '<div class="form-row">' +
+        '<input type="text" class="std-input" value="' + escHtml(deckSearchQuery) + '" placeholder="日付・銘柄・テーマで検索..." oninput="deckSearchQuery=this.value; renderMain();">' +
+        (allDecks.length > 0
+          ? '<button type="button" class="std-btn danger ' + (isWipeArmed ? "confirm-armed" : "") + '" onclick="handleArmOrWipeAllDecks()">' +
+              (isWipeArmed ? '本当に全JSON消去？' : '全JSON一括消去') +
+            '</button>'
+          : '') +
+      '</div>';
+
+  if (batchMap.size === 0) {
+    html += '<p style="font-size:13px;color:var(--text-muted);margin:0;">保存されている市況JSONデータはありません。</p>';
+  } else {
+    batchMap.forEach(function(group) {
+      const bKey = group.batchKey;
+      const isBArmed = armedDeleteKey === ("batch:" + bKey);
+      const bCards = group.decks.reduce(function(acc, d) { return acc + (d.items ? d.items.length : 0); }, 0);
+
+      const presentSet = new Set(group.decks.map(function(d) { return normalizeGenreName(d.genre); }));
+      const missingGenres = GENRE_ORDER.filter(function(g) { return !presentSet.has(g); });
+      const statusBadge = missingGenres.length === 0
+        ? '<span style="font-size:10.5px;font-weight:800;padding:1px 6px;border-radius:5px;background:var(--win-bg);color:var(--win-text);">全5カテゴリ完了</span>'
+        : '<span style="font-size:10.5px;font-weight:800;padding:1px 6px;border-radius:5px;background:var(--kw-bg);color:var(--kw-text);">未統合: ' + escHtml(missingGenres.join(" / ")) + '</span>';
+
+      html += '<div class="sub-card" style="margin-bottom:10px;">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--border);">' +
+          '<div>' +
+            '<div style="font-size:13px;font-weight:800;display:flex;flex-wrap:wrap;align-items:center;gap:6px;">' +
+              '<span>' + escHtml(group.date) + ' ' + escHtml(group.slot) + '</span>' +
+              statusBadge +
+            '</div>' +
+            '<div style="font-size:11px;color:var(--text-muted);">' + group.decks.length + 'カテゴリ ・ 計' + bCards + 'カード</div>' +
+          '</div>' +
+          '<button type="button" class="std-btn danger ' + (isBArmed ? "confirm-armed" : "") + '" style="padding:5px 9px;font-size:11.5px;" onclick="handleArmOrDeleteBatch('' + escHtml(bKey) + '')">' +
+            (isBArmed ? '確定：全削除' : 'この回を丸ごと削除') +
+          '</button>' +
+        '</div>' +
+        group.decks.map(function(d) {
+          const isAct = d.deck_id === activeDeckId;
+          const cnt = Array.isArray(d.items) ? d.items.length : 0;
+          const isDArmed = armedDeleteKey === ("deck:" + d.deck_id);
+          return '<div class="lookup-row" style="margin-bottom:6px;' + (isAct ? "border-color:var(--primary);background:var(--primary-light);" : "") + '">' +
+            '<div class="lookup-link" onclick="selectSavedDeck('' + escHtml(d.deck_id) + '')">' +
+              '<div style="font-size:12.5px;font-weight:800;">[' + escHtml(normalizeGenreName(d.genre)) + '] ' + cnt + 'カード</div>' +
+              '<div style="font-size:11px;color:var(--text-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + escHtml(d.title || d.deck_id) + '</div>' +
+            '</div>' +
+            '<button type="button" class="std-btn danger ' + (isDArmed ? "confirm-armed" : "") + '" style="padding:4px 8px;font-size:11px;" onclick="handleArmOrDeleteSingleDeck('' + escHtml(d.deck_id) + '')">' +
+              (isDArmed ? '確定削除' : '削除') +
+            '</button>' +
+          '</div>';
+        }).join("") +
+      '</div>';
+    });
+  }
+
+  html += '</div>';
+  container.innerHTML = html;
+}
+
+// ==========================================
+// 7. Overview Modal (Cards / Clips / Cross-Search) & Entity Modal
+// ==========================================
+function openOverviewModal(mode) {
+  if (mode) overviewMode = mode;
+  document.getElementById("clipCountModal").textContent = String(clippedArticles.length);
+  document.getElementById("overviewModal").classList.add("show");
+  renderOverviewModal();
+}
+
+function closeOverviewModal() {
+  document.getElementById("overviewModal").classList.remove("show");
+}
+
+function switchOverviewMode(mode) {
+  overviewMode = mode;
+  renderOverviewModal();
+}
+
+function openClippedArticle(clipId) {
+  const clip = clippedArticles.find(function(c) { return c.clip_id === clipId; });
+  if (!clip) return;
+
+  const existingDeck = allDecks.find(function(d) { return d.deck_id === clip.deck_id; });
+  if (existingDeck) {
+    activeDeckId = existingDeck.deck_id;
+    activeGenre = normalizeGenreName(existingDeck.genre);
+    currentCardIndex = Number(clip.card_index) || 0;
+  } else {
+    const restoredDeck = {
+      batch_id: "clipped_restored",
+      deck_id: "clip_deck_" + clip.clip_id,
+      date: clip.date || "",
+      slot: clip.slot || "",
+      genre: normalizeGenreName(clip.genre),
+      title: "★クリップ復元: " + (clip.date || ""),
+      items: [clip.item]
+    };
+    upsertDeck(restoredDeck);
+    saveDecks();
+    activeDeckId = restoredDeck.deck_id;
+    activeGenre = restoredDeck.genre;
+    currentCardIndex = 0;
+  }
+  safeSet(STORAGE_KEYS.ACTIVE_DECK, activeDeckId);
+  safeSet(STORAGE_KEYS.ACTIVE_GENRE, activeGenre);
+  currentTab = "analysis";
+  syncBottomTabActive();
+  closeOverviewModal();
+  renderAll();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function removeClipById(clipId) {
+  clippedArticles = clippedArticles.filter(function(c) { return c.clip_id !== clipId; });
+  saveClips();
+  renderGenreAndRankScrollers();
+  renderMain();
+  renderOverviewModal();
+}
+
+function copyClipsAsMarkdown(btn) {
+  const list = clipGenreFilter === "all"
+    ? clippedArticles
+    : clippedArticles.filter(function(c) { return normalizeGenreName(c.genre) === clipGenreFilter; });
+  if (list.length === 0) return;
+
+  const md = list.map(function(c) {
+    const it = c.item || {};
+    let out = "### [" + (c.date || "") + " / " + normalizeGenreName(c.genre) + "] " + (it.title || "") + "
+";
+    if (it.summary) out += "- **要約**: " + it.summary + "
+";
+    if (Array.isArray(it.deep_analysis)) {
+      it.deep_analysis.forEach(function(d) {
+        out += "- **" + (d.heading || "分析") + "**: " + (d.text || d.body || "") + "
+";
+      });
+    }
+    return out;
+  }).join("
+");
+
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(md).then(function() {
+      btn.textContent = "✓ Markdownコピー完了";
+      setTimeout(function() { btn.textContent = "Markdownまとめコピー"; }, 1600);
+    });
+  }
+}
+
+function jumpToCrossSearchHit(deckId, genre, cardIdx) {
+  activeDeckId = deckId;
+  activeGenre = normalizeGenreName(genre);
+  currentCardIndex = Number(cardIdx) || 0;
+  safeSet(STORAGE_KEYS.ACTIVE_DECK, activeDeckId);
+  safeSet(STORAGE_KEYS.ACTIVE_GENRE, activeGenre);
+  currentTab = "analysis";
+  syncBottomTabActive();
+  closeOverviewModal();
+  renderAll();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function openCrossSearchForWord(word) {
+  closeEntityModal();
+  crossSearchQuery = word;
+  openOverviewModal("search");
+}
+
+function renderOverviewModal() {
+  document.getElementById("ovTabToday").classList.toggle("active", overviewMode === "today");
+  document.getElementById("ovTabClips").classList.toggle("active", overviewMode === "clips");
+  document.getElementById("ovTabSearch").classList.toggle("active", overviewMode === "search");
+
+  const body = document.getElementById("overviewBody");
+
+  if (overviewMode === "today") {
+    const deck = getActiveDeck();
+    const prevG = getAdjacentGenreInfo("prev");
+    const nextG = getAdjacentGenreInfo("next");
+    const navHeader =
+      '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;padding:6px 8px;margin-bottom:8px;border-radius:8px;background:var(--bg-sub);border:1px solid var(--border);font-size:11.5px;">' +
+        '<button type="button" class="swipe-nav-btn" onclick="switchOverviewGenre('prev')" ' + (!prevG ? 'disabled' : '') + '>' +
+          ICONS.chevLeft + ' <span>' + escHtml(prevG ? prevG.genre : '前カテゴリ') + '</span>' +
+        '</button>' +
+        '<span style="font-weight:800;color:var(--text-main);">[' + escHtml(normalizeGenreName(activeGenre)) + ']</span>' +
+        '<button type="button" class="swipe-nav-btn" onclick="switchOverviewGenre('next')" ' + (!nextG ? 'disabled' : '') + '>' +
+          '<span>' + escHtml(nextG ? nextG.genre : '次カテゴリ') + '</span> ' + ICONS.chevRight +
+        '</button>' +
+      '</div>';
+
+    if (!deck || !Array.isArray(deck.items) || deck.items.length === 0) {
+      body.innerHTML = navHeader + '<div style="padding:16px;text-align:center;font-size:13px;color:var(--text-muted);">このカテゴリのカードはありません</div>';
+      return;
+    }
+    body.innerHTML = navHeader + deck.items.map(function(it, idx) {
+      const clipped = isArticleClipped(deck, it, idx);
+      const hc = it.health_check || {};
+      return '<div class="overview-item" onclick="selectCardIndex(' + idx + '); closeOverviewModal();">' +
+        '<div class="overview-rank">' + (clipped ? "★ " : "") + escHtml(it.topic_label || ("#" + (idx + 1))) + (it.change_pct ? " (" + escHtml(it.change_pct) + ")" : "") + (hc.condition ? " ｜ " + escHtml(hc.condition) : "") + '</div>' +
+        '<div class="overview-title">' + escHtml(it.title || "") + '</div>' +
+      '</div>';
+    }).join("");
+    return;
+  }
+
+  if (overviewMode === "clips") {
+    const filtered = clipGenreFilter === "all"
+      ? clippedArticles
+      : clippedArticles.filter(function(c) { return normalizeGenreName(c.genre) === clipGenreFilter; });
+
+    let html = '<div class="form-row">' +
+      '<select class="std-select" onchange="clipGenreFilter=this.value; renderOverviewModal();">' +
+        '<option value="all">全カテゴリ (' + clippedArticles.length + ')</option>' +
+        GENRE_ORDER.map(function(g) {
+          return '<option value="' + escHtml(g) + '" ' + (clipGenreFilter === g ? "selected" : "") + '>' + escHtml(g) + '</option>';
+        }).join("") +
+      '</select>' +
+      (filtered.length > 0
+        ? '<button type="button" class="std-btn" onclick="copyClipsAsMarkdown(this)">Markdownまとめコピー</button>'
+        : '') +
+    '</div>';
+
+    if (filtered.length === 0) {
+      html += '<p style="font-size:13px;color:var(--text-muted);text-align:center;padding:16px 0;">クリップされたカードはありません。カード右上のブックマークボタンで保存できます。</p>';
+    } else {
+      html += filtered.map(function(c) {
+        const it = c.item || {};
+        return '<div class="lookup-row">' +
+          '<div class="lookup-link" onclick="openClippedArticle('' + escHtml(c.clip_id) + '')">' +
+            '<div class="overview-rank">★ ' + escHtml(c.date || "") + ' ｜ [' + escHtml(normalizeGenreName(c.genre)) + '] ' + escHtml(c.topic_label || "") + '</div>' +
+            '<div class="overview-title">' + escHtml(it.title || "") + '</div>' +
+          '</div>' +
+          '<button type="button" class="std-btn danger" style="padding:4px 8px;font-size:11px;" onclick="removeClipById('' + escHtml(c.clip_id) + '')">解除</button>' +
+        '</div>';
+      }).join("");
+    }
+    body.innerHTML = html;
+    return;
+  }
+
+  if (overviewMode === "search") {
+    const q = crossSearchQuery.trim().toLowerCase();
+    let hits = [];
+    if (q.length >= 1) {
+      allDecks.forEach(function(d) {
+        (d.items || []).forEach(function(it, idx) {
+          const blob = JSON.stringify(it).toLowerCase();
+          if (blob.indexOf(q) !== -1) {
+            hits.push({
+              deckId: d.deck_id,
+              date: d.date || "",
+              genre: normalizeGenreName(d.genre),
+              cardIdx: idx,
+              topicLabel: it.topic_label || ("#" + (idx + 1)),
+              title: it.title || ""
+            });
+          }
+        });
+      });
+    }
+
+    let html = '<div class="form-row">' +
+      '<input type="text" id="crossSearchInp" class="std-input" value="' + escHtml(crossSearchQuery) + '" placeholder="全保存JSONから銘柄・指標・経済用語を検索..." oninput="crossSearchQuery=this.value; renderOverviewModal();">' +
+    '</div>';
+
+    if (!q) {
+      html += '<p style="font-size:12.5px;color:var(--text-muted);margin:4px 0;">キーワードを入力すると、過去に読み込んだ全カテゴリ・全日付の市況カードから横断検索します。</p>';
+    } else if (hits.length === 0) {
+      html += '<p style="font-size:13px;color:var(--text-muted);margin:4px 0;">「' + escHtml(crossSearchQuery) + '」に一致する過去カードはありません。</p>';
+    } else {
+      html += '<div style="font-size:11.5px;color:var(--text-muted);margin-bottom:6px;">ヒット件数: ' + hits.length + '件</div>';
+      html += hits.map(function(h) {
+        return '<div class="overview-item" onclick="jumpToCrossSearchHit('' + escHtml(h.deckId) + '','' + escHtml(h.genre) + '',' + h.cardIdx + ')">' +
+          '<div class="overview-rank">' + escHtml(h.date) + ' ｜ [' + escHtml(h.genre) + '] ' + escHtml(h.topicLabel) + '</div>' +
+          '<div class="overview-title">' + escHtml(h.title) + '</div>' +
+        '</div>';
+      }).join("");
+    }
+    body.innerHTML = html;
+    const inp = document.getElementById("crossSearchInp");
+    if (inp && document.activeElement !== inp) {
+      inp.focus();
+      inp.setSelectionRange(inp.value.length, inp.value.length);
+    }
+  }
+}
+
+function answerQuiz(qIdx, optIdx) {
+  const item = getActiveItem();
+  if (!item || !Array.isArray(item.quizzes) || !item.quizzes[qIdx]) return;
+  const qz = item.quizzes[qIdx];
+  const box = document.getElementById("quizBox_" + qIdx);
+  if (!box) return;
+  box.querySelectorAll(".quiz-opt-btn").forEach(function(b, i) {
+    b.classList.remove("correct", "wrong");
+    if (i === Number(qz.answer_index)) b.classList.add("correct");
+    else if (i === optIdx) b.classList.add("wrong");
+  });
+  const exp = document.getElementById("quizExp_" + qIdx);
+  if (exp) exp.classList.add("show");
+}
+
+function openEntityModal(type, idx) {
+  const item = getActiveItem();
+  if (!item) return;
+  const titleEl = document.getElementById("entityModalTitle");
+  const bodyEl = document.getElementById("entityModalBody");
+  let word = "";
+  let html = "";
+
+  const pList = item.players || item.people || [];
+  const sList = item.sectors || item.organizations || [];
+
+  if (type === "person" && pList[idx]) {
+    const p = pList[idx];
+    word = p.name || p.term || "";
+    titleEl.textContent = "市場プレイヤー・機関ガイド";
+    html =
+      '<div class="popup-hero type-person">' +
+        '<div class="popup-type-badge">' + ICONS.user + ' <span>PLAYER / 市場参加者・機関</span></div>' +
+        '<h4 class="popup-entity-name">' + escHtml(word) + '</h4>' +
+        '<p class="popup-entity-sub">' + escHtml(p.role || "市場参加者") + '</p>' +
+      '</div>' +
+      (p.profile
+        ? '<div class="popup-block"><div class="popup-block-label">役割・行動原理・影響力</div><div>' + escHtml(p.profile) + '</div></div>'
+        : '') +
+      (p.power_dynamics
+        ? '<div class="popup-block"><div class="popup-block-label">相場でのポジション・力関係</div><div>' + escHtml(p.power_dynamics) + '</div></div>'
+        : '') +
+      (p.rumors_or_context
+        ? '<div class="popup-block rumor-box"><div class="popup-block-label">市場での思惑・文脈</div><div>' + escHtml(p.rumors_or_context) + '</div></div>'
+        : '') +
+      renderPopupCitation(p.source_label, p.source_url, p.fact_type || "出典");
+  } else if (type === "org" && sList[idx]) {
+    const o = sList[idx];
+    word = o.name || o.term || "";
+    titleEl.textContent = "連動セクター・金融商品ガイド";
+    html =
+      '<div class="popup-hero type-org">' +
+        '<div class="popup-type-badge">' + ICONS.building + ' <span>SECTOR / 連動業種・金融商品</span></div>' +
+        '<h4 class="popup-entity-name">' + escHtml(word) + '</h4>' +
+      '</div>' +
+      '<div class="popup-block org-style">' +
+        '<div class="popup-block-label">連動メカニズム・業績/価格への影響</div>' +
+        '<div>' + escHtml(o.description || o.summary || "") + '</div>' +
+      '</div>' +
+      renderPopupCitation(o.source_label, o.source_url, "参考出典");
+  } else if (type === "kw" && item.keywords && item.keywords[idx]) {
+    const k = item.keywords[idx];
+    word = typeof k === "string" ? k : (k.term || k.name || "");
+    const sum = typeof k === "string" ? "詳細解説なし（下の検索ボタンから確認できます）" : (k.summary || k.description || "");
+    titleEl.textContent = "経済・相場用語辞典";
+    html =
+      '<div class="popup-hero type-kw">' +
+        '<div class="popup-type-badge">' + ICONS.key + ' <span>TERM / 経済指標・相場用語</span></div>' +
+        '<h4 class="popup-entity-name">' + escHtml(word) + '</h4>' +
+      '</div>' +
+      '<div class="popup-block dict-style">' +
+        '<div class="popup-block-label">定義・相場における見方</div>' +
+        '<div>' + escHtml(sum) + '</div>' +
+      '</div>' +
+      (typeof k === "object" ? renderPopupCitation(k.source_label, k.source_url, "参考出典") : "");
+  }
+
+  if (word) {
+    const gUrl = "https://www.google.com/search?q=" + encodeURIComponent(word);
+    const wUrl = "https://ja.wikipedia.org/w/index.php?search=" + encodeURIComponent(word);
+    html += '<div class="form-row" style="margin-top:12px;margin-bottom:0;">' +
+      '<button type="button" class="std-btn primary" onclick="addLookupWord('' + escHtml(word) + ''); this.textContent='✓ 追加済み';">＋ 後で検索リスト</button>' +
+      '<a class="std-btn" style="text-decoration:none;" href="' + escHtml(gUrl) + '" target="_blank" rel="noopener noreferrer">Google検索</a>' +
+      '<a class="std-btn" style="text-decoration:none;" href="' + escHtml(wUrl) + '" target="_blank" rel="noopener noreferrer">Wikipedia</a>' +
+      '<button type="button" class="std-btn" onclick="openCrossSearchForWord('' + escHtml(word) + '')">過去カード逆引き</button>' +
+    '</div>';
+  }
+
+  bodyEl.innerHTML = html;
+  document.getElementById("entityModal").classList.add("show");
+}
+
+function renderPopupCitation(label, url, badgeText) {
+  if (!label && !url) return "";
+  const gUrl = label ? ("https://www.google.com/search?q=" + encodeURIComponent(label)) : "";
+  const href = url ? safeUrl(url) : gUrl;
+  return '<div class="popup-cite-footer">' +
+    '<span class="fact-pill">' + escHtml(badgeText || "出典") + '</span>' +
+    '<a href="' + escHtml(href) + '" target="_blank" rel="noopener noreferrer">' + escHtml(label || url) + '</a>' +
+  '</div>';
+}
+
+function closeEntityModal() {
+  document.getElementById("entityModal").classList.remove("show");
+}
+
+/* Text Selection Floating Bar */
+document.addEventListener("selectionchange", function() {
+  const sel = window.getSelection();
+  const bar = document.getElementById("selectionBar");
+  const prev = document.getElementById("selectionPreviewText");
+  if (!sel || sel.isCollapsed) {
+    pendingSelection = "";
+    bar.classList.remove("show");
+    return;
+  }
+  const txt = sel.toString().trim().replace(/\s+/g, " ");
+  if (txt.length >= 1 && txt.length <= 45) {
+    pendingSelection = txt;
+    prev.textContent = "選択中: 「" + txt + "」";
+    bar.classList.add("show");
+  } else {
+    pendingSelection = "";
+    bar.classList.remove("show");
+  }
+});
+
+function addPendingSelectionToLookup() {
+  if (!pendingSelection) return;
+  addLookupWord(pendingSelection);
+  clearSelectionBar();
+  const sel = window.getSelection();
+  if (sel) sel.removeAllRanges();
+}
+
+function clearSelectionBar() {
+  pendingSelection = "";
+  document.getElementById("selectionBar").classList.remove("show");
+}
+
+/* Swipe Navigation */
+let touchStartX = 0;
+let touchStartY = 0;
+const mainEl = document.getElementById("mainContent");
+
+mainEl.addEventListener("touchstart", function(e) {
+  if (e.target.closest("textarea, input, select")) return;
+  touchStartX = e.changedTouches[0].screenX;
+  touchStartY = e.changedTouches[0].screenY;
+}, { passive: true });
+
+function getOrderedPopulatedGenres() {
+  const existing = new Set(allDecks.map(function(d) { return normalizeGenreName(d.genre); }));
+  const ordered = Array.from(new Set(GENRE_ORDER.concat(Array.from(existing))));
+  return ordered.filter(function(g) { return existing.has(g); });
+}
+
+function getAdjacentGenreInfo(direction) {
+  const populated = getOrderedPopulatedGenres();
+  if (populated.length <= 1) return null;
+  const curNorm = normalizeGenreName(activeGenre);
+  const gIdx = populated.indexOf(curNorm);
+  if (gIdx === -1) return null;
+
+  const targetIdx = direction === "next"
+    ? (gIdx + 1) % populated.length
+    : (gIdx - 1 + populated.length) % populated.length;
+  const targetGenre = populated[targetIdx];
+  if (targetGenre === curNorm) return null;
+
+  let targetDeck = allDecks.find(function(d) {
+    return getBatchKey(d) === activeBatchId && normalizeGenreName(d.genre) === targetGenre;
+  });
+  if (!targetDeck) {
+    const matching = allDecks.filter(function(d) { return normalizeGenreName(d.genre) === targetGenre; });
+    targetDeck = matching[0] || null;
+  }
+  if (!targetDeck || !Array.isArray(targetDeck.items) || targetDeck.items.length === 0) return null;
+
+  const targetCardIdx = direction === "next" ? 0 : (targetDeck.items.length - 1);
+
+  return {
+    genre: targetGenre,
+    deck: targetDeck,
+    cardIndex: targetCardIdx
+  };
+}
+
+function navigateAdjacentGenre(direction) {
+  const info = getAdjacentGenreInfo(direction);
+  if (!info) return false;
+  activeGenre = info.genre;
+  activeDeckId = info.deck.deck_id;
+  activeBatchId = getBatchKey(info.deck);
+  currentCardIndex = info.cardIndex;
+  allExpanded = false;
+  updateExpandBtnLabel();
+  safeSet(STORAGE_KEYS.ACTIVE_GENRE, activeGenre);
+  safeSet(STORAGE_KEYS.ACTIVE_BATCH, activeBatchId);
+  safeSet(STORAGE_KEYS.ACTIVE_DECK, activeDeckId);
+  if (currentTab === "lookup" || currentTab === "data") {
+    currentTab = "analysis";
+    syncBottomTabActive();
+  }
+  renderAll();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  return true;
+}
+
+mainEl.addEventListener("touchend", function(e) {
+  if (!touchStartX) return;
+  const dx = e.changedTouches[0].screenX - touchStartX;
+  const dy = e.changedTouches[0].screenY - touchStartY;
+  touchStartX = 0;
+  touchStartY = 0;
+
+  if (currentTab === "lookup" || currentTab === "data") return;
+  const sel = window.getSelection();
+  if (sel && !sel.isCollapsed) return;
+
+  const deck = getActiveDeck();
+  if (!deck || !Array.isArray(deck.items) || deck.items.length === 0) return;
+  if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 2) {
+    if (dx < 0) {
+      if (currentCardIndex < deck.items.length - 1) {
+        selectCardIndex(currentCardIndex + 1);
+      } else {
+        navigateAdjacentGenre("next");
+      }
+    } else if (dx > 0) {
+      if (currentCardIndex > 0) {
+        selectCardIndex(currentCardIndex - 1);
+      } else {
+        navigateAdjacentGenre("prev");
+      }
+    }
+  }
+}, { passive: true });
+
+function renderAll() {
+  ensureActiveDeck();
+  updateHeaderBadges();
+  renderGenreAndRankScrollers();
+  renderMain();
+}
+
+function switchOverviewGenre(direction) {
+  const info = getAdjacentGenreInfo(direction);
+  if (!info) return;
+  activeGenre = info.genre;
+  activeDeckId = info.deck.deck_id;
+  activeBatchId = getBatchKey(info.deck);
+  currentCardIndex = 0;
+  safeSet(STORAGE_KEYS.ACTIVE_GENRE, activeGenre);
+  safeSet(STORAGE_KEYS.ACTIVE_BATCH, activeBatchId);
+  safeSet(STORAGE_KEYS.ACTIVE_DECK, activeDeckId);
+  updateHeaderBadges();
+  renderGenreAndRankScrollers();
+  renderMain();
+  renderOverviewModal();
+}
+
+(function attachOverviewSwipe() {
+  let ovStartX = 0;
+  let ovStartY = 0;
+  const ovCard = document.getElementById("overviewModalCard");
+  if (!ovCard) return;
+  ovCard.addEventListener("touchstart", function(e) {
+    if (e.target.closest("input, select")) return;
+    ovStartX = e.changedTouches[0].screenX;
+    ovStartY = e.changedTouches[0].screenY;
+  }, { passive: true });
+  ovCard.addEventListener("touchend", function(e) {
+    if (!ovStartX) return;
+    const dx = e.changedTouches[0].screenX - ovStartX;
+    const dy = e.changedTouches[0].screenY - ovStartY;
+    ovStartX = 0;
+    ovStartY = 0;
+    if (overviewMode !== "today") return;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.8) {
+      if (dx < 0) switchOverviewGenre("next");
+      else switchOverviewGenre("prev");
+    }
+  }, { passive: true });
+})();
+
+// Boot
+setTheme(safeGet(STORAGE_KEYS.THEME, "navy"));
+applyFontSize(safeGet(STORAGE_KEYS.FONT_SIZE, "normal"));
+renderAll();
+</script>
+</body>
+</html>
