@@ -1332,21 +1332,21 @@
     </div>
     <div class="header-actions">
       <div class="theme-dots" title="テーマカラー変更">
-        <button class="theme-dot active" data-theme-btn="navy" style="background:#1d4ed8;" onclick="setTheme('navy')" aria-label="ネイビー"></button>
-        <button class="theme-dot" data-theme-btn="emerald" style="background:#0f766e;" onclick="setTheme('emerald')" aria-label="エメラルド"></button>
-        <button class="theme-dot" data-theme-btn="amber" style="background:#ea580c;" onclick="setTheme('amber')" aria-label="アンバー"></button>
-        <button class="theme-dot" data-theme-btn="dark" style="background:#1e293b;" onclick="setTheme('dark')" aria-label="ダーク"></button>
+        <button type="button" class="theme-dot active" data-theme-btn="navy" style="background:#1d4ed8;" onclick="setTheme('navy')" aria-label="ネイビー"></button>
+        <button type="button" class="theme-dot" data-theme-btn="emerald" style="background:#0f766e;" onclick="setTheme('emerald')" aria-label="エメラルド"></button>
+        <button type="button" class="theme-dot" data-theme-btn="amber" style="background:#ea580c;" onclick="setTheme('amber')" aria-label="アンバー"></button>
+        <button type="button" class="theme-dot" data-theme-btn="dark" style="background:#1e293b;" onclick="setTheme('dark')" aria-label="ダーク"></button>
       </div>
-      <button class="icon-btn" onclick="toggleFontSize()" id="fontSizeBtn" title="文字サイズ切替">文字:標準</button>
-      <button class="icon-btn" onclick="openRandomArticle()" title="過去市況ランダム表示">
+      <button type="button" class="icon-btn" onclick="toggleFontSize()" id="fontSizeBtn" title="文字サイズ切替">文字:標準</button>
+      <button type="button" class="icon-btn" onclick="openRandomArticle()" title="過去市況ランダム表示">
         <svg class="svg-icon" viewBox="0 0 24 24"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
         <span>ランダム</span>
       </button>
-      <button class="icon-btn" onclick="openOverviewModal('today')">
+      <button type="button" class="icon-btn" onclick="openOverviewModal('today')">
         <svg class="svg-icon" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
         <span>一覧</span>
       </button>
-      <button class="icon-btn" onclick="toggleAllDrawers()" id="expandAllBtn">
+      <button type="button" class="icon-btn" onclick="toggleAllDrawers()" id="expandAllBtn">
         <svg class="svg-icon" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
         <span id="expandAllLabel">全開</span>
       </button>
@@ -1368,27 +1368,27 @@
 
 <!-- Footer 6 Tabs -->
 <nav class="bottom-tabs" id="bottomTabs">
-  <button class="tab-btn active" data-tab="analysis" onclick="switchTab('analysis')">
+  <button type="button" class="tab-btn active" data-tab="analysis" onclick="switchTab('analysis')">
     <svg class="svg-icon svg-icon-lg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
     <span>行間・需給</span>
   </button>
-  <button class="tab-btn" data-tab="connect" onclick="switchTab('connect')">
+  <button type="button" class="tab-btn" data-tab="connect" onclick="switchTab('connect')">
     <svg class="svg-icon svg-icon-lg" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
     <span>波及・歴史</span>
   </button>
-  <button class="tab-btn" data-tab="essay" onclick="switchTab('essay')">
+  <button type="button" class="tab-btn" data-tab="essay" onclick="switchTab('essay')">
     <svg class="svg-icon svg-icon-lg" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
     <span>是正・家計</span>
   </button>
-  <button class="tab-btn" data-tab="journalism" onclick="switchTab('journalism')">
+  <button type="button" class="tab-btn" data-tab="journalism" onclick="switchTab('journalism')">
     <svg class="svg-icon svg-icon-lg" viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
     <span>展望・取材</span>
   </button>
-  <button class="tab-btn" data-tab="lookup" onclick="switchTab('lookup')">
+  <button type="button" class="tab-btn" data-tab="lookup" onclick="switchTab('lookup')">
     <svg class="svg-icon svg-icon-lg" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
     <span>後で検索(<span id="lookupBadgeCount">0</span>)</span>
   </button>
-  <button class="tab-btn" data-tab="data" onclick="switchTab('data')">
+  <button type="button" class="tab-btn" data-tab="data" onclick="switchTab('data')">
     <svg class="svg-icon svg-icon-lg" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
     <span>JSON読込</span>
   </button>
@@ -1399,7 +1399,7 @@
   <div class="modal-card" id="overviewModalCard">
     <div class="modal-header">
       <h3 class="modal-title" id="overviewModalTitle">カード一覧・クリップ・横断検索</h3>
-      <button class="close-btn" onclick="closeOverviewModal()">閉じる</button>
+      <button type="button" class="close-btn" onclick="closeOverviewModal()">閉じる</button>
     </div>
     <div class="modal-sub-tabs">
       <button type="button" class="modal-sub-tab active" id="ovTabToday" onclick="switchOverviewMode('today')">現在の売り場一覧</button>
@@ -1415,7 +1415,7 @@
   <div class="modal-card">
     <div class="modal-header">
       <h3 class="modal-title" id="entityModalTitle">詳細情報</h3>
-      <button class="close-btn" onclick="closeEntityModal()">閉じる</button>
+      <button type="button" class="close-btn" onclick="closeEntityModal()">閉じる</button>
     </div>
     <div id="entityModalBody"></div>
   </div>
@@ -1762,7 +1762,7 @@ function highlightEntities(rawText, item) {
     }
     if (hit) {
       const cls = hit.type === "person" ? "hl-person" : (hit.type === "org" ? "hl-org" : "hl-kw");
-      out += '<span class="' + cls + '" onclick="openEntityModal('' + hit.type + '',' + hit.idx + ')">' + escHtml(hit.word) + '</span>';
+      out += '<span class="' + cls + '" onclick="openEntityModal(\'' + hit.type + '\',' + hit.idx + ')">' + escHtml(hit.word) + '</span>';
       pos += hit.word.length;
     } else {
       out += escHtml(text[pos]);
@@ -1827,7 +1827,7 @@ function renderGenreAndRankScrollers() {
   genreEl.innerHTML = allGenres.map(function(g) {
     const count = allDecks.filter(function(d) { return normalizeGenreName(d.genre) === g; }).length;
     const isAct = normalizeGenreName(activeGenre) === g;
-    return '<button type="button" class="genre-chip ' + (isAct ? "active" : "") + '" onclick="selectGenre('' + escHtml(g) + '')">' +
+    return '<button type="button" class="genre-chip ' + (isAct ? "active" : "") + '" onclick="selectGenre(\'' + escHtml(g) + '\')">' +
       escHtml(g) + (count > 0 ? " (" + count + ")" : "") +
     '</button>';
   }).join("");
@@ -2038,7 +2038,7 @@ function renderMain() {
           '<div class="empty-icon-wrap">' + ICONS.db + '</div>' +
           '<h2 class="empty-title">市況学習データがまだ登録されていません</h2>' +
           '<p class="empty-desc">フッター右端の「JSON読込」タブから、市況館スクショを元に生成したJSONを取り込むと即座に学習デッキが展開されます。</p>' +
-          '<button type="button" class="empty-cta-btn" onclick="switchTab('data')">' +
+          '<button type="button" class="empty-cta-btn" onclick="switchTab(\'data\')">' +
             ICONS.db + ' <span>JSONデータを読み込む</span>' +
           '</button>' +
         '</div>';
@@ -2048,7 +2048,7 @@ function renderMain() {
           '<div class="empty-icon-wrap">' + ICONS.db + '</div>' +
           '<h2 class="empty-title">「' + escHtml(activeGenre) + '」のJSONはまだ未登録です</h2>' +
           '<p class="empty-desc">「' + escHtml(activeGenre) + '」カテゴリのJSONを読み込むと、ここで切り替えて学習できます。</p>' +
-          '<button type="button" class="empty-cta-btn" onclick="switchTab('data')">' +
+          '<button type="button" class="empty-cta-btn" onclick="switchTab(\'data\')">' +
             ICONS.db + ' <span>JSONを読み込む</span>' +
           '</button>' +
         '</div>';
@@ -2078,10 +2078,10 @@ function renderMain() {
   const nextGenreInfo = nextIdx === null ? getAdjacentGenreInfo("next") : null;
   const prevBtnAction = prevIdx !== null
     ? ('selectCardIndex(' + prevIdx + ')')
-    : (prevGenreInfo ? 'navigateAdjacentGenre('prev')' : '');
+    : (prevGenreInfo ? 'navigateAdjacentGenre(\'prev\')' : '');
   const nextBtnAction = nextIdx !== null
     ? ('selectCardIndex(' + nextIdx + ')')
-    : (nextGenreInfo ? 'navigateAdjacentGenre('next')' : '');
+    : (nextGenreInfo ? 'navigateAdjacentGenre(\'next\')' : '');
   const prevBtnLabel = prevIdx !== null
     ? (items[prevIdx].topic_label || '前のカード')
     : (prevGenreInfo ? (prevGenreInfo.genre) : '前のカード');
@@ -2222,14 +2222,14 @@ function renderMain() {
         '<h2 class="section-title"><span class="section-title-left"><span>用語・プレイヤー・連動セクター辞典（タップで詳細）</span></span></h2>' +
         '<div class="entity-grid">';
       pList.forEach(function(p, idx) {
-        bodyHtml += '<div class="entity-box" onclick="openEntityModal('person',' + idx + ')">' +
+        bodyHtml += '<div class="entity-box" onclick="openEntityModal(\'person\',' + idx + ')">' +
           '<div style="font-size:10.5px;font-weight:800;color:var(--person-text);">プレイヤー・機関</div>' +
           '<div style="font-weight:800;font-size:13.5px;">' + escHtml(p.name || p.term || "") + '</div>' +
           '<div style="font-size:11.5px;color:var(--text-muted);">' + escHtml(p.role || "") + '</div>' +
         '</div>';
       });
       sList.forEach(function(o, idx) {
-        bodyHtml += '<div class="entity-box" onclick="openEntityModal('org',' + idx + ')">' +
+        bodyHtml += '<div class="entity-box" onclick="openEntityModal(\'org\',' + idx + ')">' +
           '<div style="font-size:10.5px;font-weight:800;color:var(--org-text);">セクター・金融商品</div>' +
           '<div style="font-weight:800;font-size:13.5px;">' + escHtml(o.name || o.term || "") + '</div>' +
           '<div style="font-size:11.5px;color:var(--text-muted);">' + escHtml((o.description || o.summary || "").slice(0, 32)) + '…</div>' +
@@ -2238,7 +2238,7 @@ function renderMain() {
       kList.forEach(function(k, idx) {
         const term = typeof k === "string" ? k : (k.term || k.name || "");
         const sum = typeof k === "string" ? "" : (k.summary || k.description || "");
-        bodyHtml += '<div class="entity-box" onclick="openEntityModal('kw',' + idx + ')">' +
+        bodyHtml += '<div class="entity-box" onclick="openEntityModal(\'kw\',' + idx + ')">' +
           '<div style="font-size:10.5px;font-weight:800;color:var(--kw-text);">経済用語・指標</div>' +
           '<div style="font-weight:800;font-size:13.5px;">' + escHtml(term) + '</div>' +
           (sum ? '<div style="font-size:11.5px;color:var(--text-muted);">' + escHtml(sum.slice(0, 32)) + '…</div>' : '') +
@@ -2354,7 +2354,7 @@ function renderMain() {
         bodyHtml += '<div class="essay-block">' +
           '<div class="essay-label">' + escHtml(sq.label || ("小問" + (idx + 1))) + '</div>' +
           '<p class="essay-prompt">' + escHtml(sq.prompt || "") + '</p>' +
-          '<button type="button" class="toggle-btn" onclick="toggleDrawer('sq_' + idx + '', this)">' +
+          '<button type="button" class="toggle-btn" onclick="toggleDrawer(\'sq_' + idx + '\', this)">' +
             '<span>模範解答を見る</span>' +
             '<span class="arrow">▼ 開く</span>' +
           '</button>' +
@@ -2366,7 +2366,7 @@ function renderMain() {
         bodyHtml += '<div class="essay-block main-essay">' +
           '<div class="essay-label">' + escHtml(mainQ.label || "総合考察（800字想定）") + '</div>' +
           '<p class="essay-prompt">' + escHtml(mainQ.prompt || "") + '</p>' +
-          '<button type="button" class="toggle-btn" onclick="toggleDrawer('main_q', this)">' +
+          '<button type="button" class="toggle-btn" onclick="toggleDrawer(\'main_q\', this)">' +
             '<span>本問の完全模範解答を見る</span>' +
             '<span class="arrow">▼ 開く</span>' +
           '</button>' +
@@ -2380,7 +2380,7 @@ function renderMain() {
         '</h3>' +
         '<div class="keyword-list">' +
           eKws.map(function(k) {
-            return '<span class="kw-tag" onclick="quickAddLookup('' + escHtml(k) + '')">' + escHtml(k) + '</span>';
+            return '<span class="kw-tag" onclick="quickAddLookup(\'' + escHtml(k) + '\')">' + escHtml(k) + '</span>';
           }).join("") +
         '</div>';
       }
@@ -2520,7 +2520,7 @@ function renderMain() {
   const bannerHtml = lastImportBanner
     ? '<div style="background:var(--win-bg);color:var(--win-text);border:1px solid #16a34a;border-radius:10px;padding:9px 12px;margin-bottom:10px;font-size:12px;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:8px;">' +
         '<span>' + escHtml(lastImportBanner) + '</span>' +
-        '<button type="button" style="background:none;border:none;color:inherit;font-weight:900;cursor:pointer;font-size:14px;" onclick="lastImportBanner=''; renderMain();">×</button>' +
+        '<button type="button" style="background:none;border:none;color:inherit;font-weight:900;cursor:pointer;font-size:14px;" onclick="lastImportBanner=\'\'; renderMain();">×</button>' +
       '</div>'
     : '';
 
@@ -2539,33 +2539,27 @@ function copyJournalismNotes(btn) {
 
   let lines = [];
   lines.push("【" + (deck.date || "") + " " + normalizeGenreName(deck.genre) + "】" + (item.title || ""));
-  if (policy) lines.push("
-■ 実体経済への波及チェック視点
-" + policy);
+  if (policy) lines.push("\n■ 実体経済への波及チェック視点\n" + policy);
   if (prep.length > 0) {
-    lines.push("
-■ 確認すべき一次統計・データ");
+    lines.push("\n■ 確認すべき一次統計・データ");
     prep.forEach(function(p) { lines.push("・" + p); });
   }
   if (ortho.length > 0) {
-    lines.push("
-■ 基本ヒアリング質問");
+    lines.push("\n■ 基本ヒアリング質問");
     ortho.forEach(function(q, i) {
       lines.push((i + 1) + ". " + (q.q || q.question || ""));
       if (q.intent) lines.push("   （意図：" + q.intent + "）");
     });
   }
   if (deepQ.length > 0) {
-    lines.push("
-■ 深掘り・ボトルネック質問");
+    lines.push("\n■ 深掘り・ボトルネック質問");
     deepQ.forEach(function(q, i) {
       lines.push((i + 1) + ". " + (q.q || q.question || ""));
       if (q.intent) lines.push("   （意図：" + q.intent + "）");
     });
   }
 
-  const text = lines.join("
-");
+  const text = lines.join("\n");
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(text).then(function() {
       const orig = btn.innerHTML;
@@ -2671,7 +2665,7 @@ function renderLookupTab(container) {
   let html = '<div class="section-card">' +
     '<h2 class="section-title"><span class="section-title-left"><span>後で調べる経済用語リスト（タップで即Google検索）</span></span><span style="font-size:12px;color:var(--text-muted);">全' + lookupList.length + '語</span></h2>' +
     '<div class="form-row">' +
-      '<input type="text" id="lkManualInput" class="std-input" placeholder="用語・指標名を手入力して追加..." onkeydown="if(event.key==='Enter') manualAddLookupFromTab()">' +
+      '<input type="text" id="lkManualInput" class="std-input" placeholder="用語・指標名を手入力して追加..." onkeydown="if(event.key===\'Enter\') manualAddLookupFromTab()">' +
       '<select id="lkManualCat" class="std-select" style="flex:0 0 auto;">' +
         GENRE_ORDER.map(function(g) { return '<option value="' + escHtml(g) + '">' + escHtml(g) + '</option>'; }).join("") +
         '<option value="その他">その他</option>' +
@@ -2706,12 +2700,12 @@ function renderLookupTab(container) {
     html += list.map(function(entry) {
       const cnt = entry.searchCount || 0;
       return '<div class="lookup-row">' +
-        '<div class="lookup-link" onclick="triggerLookupSearch('' + escHtml(entry.id) + '')">' +
+        '<div class="lookup-link" onclick="triggerLookupSearch(\'' + escHtml(entry.id) + '\')">' +
           '<div class="lookup-word">' + escHtml(entry.word) + '</div>' +
           '<div class="lookup-meta">' + escHtml(entry.date || "") + ' ・ ' + escHtml(entry.category || "") + '</div>' +
         '</div>' +
         '<span class="count-badge ' + (cnt === 0 ? "zero" : "") + '">×' + cnt + '</span>' +
-        '<button type="button" class="std-btn danger" style="padding:5px 8px;font-size:11.5px;" onclick="deleteLookupEntry('' + escHtml(entry.id) + '')">削除</button>' +
+        '<button type="button" class="std-btn danger" style="padding:5px 8px;font-size:11.5px;" onclick="deleteLookupEntry(\'' + escHtml(entry.id) + '\')">削除</button>' +
       '</div>';
     }).join("");
   }
@@ -2724,7 +2718,7 @@ function renderLookupTab(container) {
 // 6. Tab 6: JSON Import, Batch/Deck Delete & PC Sync
 // ==========================================
 function extractJsonFromText(rawText) {
-  let text = String(rawText || "").replace(/^﻿/, "").trim();
+  let text = String(rawText || "").replace(/^\uFEFF/, "").trim();
   if (!text) throw new Error("入力が空です");
   const fence = text.match(/```(?:json)?\s*([\s\S]*?)\s*```/i);
   if (fence && fence[1]) text = fence[1].trim();
@@ -3124,10 +3118,10 @@ function renderDataTab(container) {
         '<label class="std-btn primary" style="cursor:pointer;">JSONファイル選択<input type="file" accept=".json,application/json,text/plain" multiple style="display:none;" onchange="handleJsonFileUpload(event)"></label>' +
         '<button type="button" class="std-btn" onclick="exportFullBackup()">PC連携出力 (' + allDecks.length + '件 / ★' + clippedArticles.length + ')</button>' +
       '</div>' +
-      '<textarea id="dataJsonTextarea" class="std-textarea" placeholder='{"date": "2026-12-03", "slot": "夕方", "genres": {"全体総括・相関": [...], "1F：為替・エネルギー": [...]}}'></textarea>' +
+      '<textarea id="dataJsonTextarea" class="std-textarea" placeholder=\'{"date": "2026-12-03", "slot": "夕方", "genres": {"全体総括・相関": [...], "1F：為替・エネルギー": [...]}}\'></textarea>' +
       '<div class="form-row">' +
         '<button type="button" class="std-btn primary" style="flex:1;" onclick="handlePastedJsonSubmit()">貼り付けJSONを取り込む</button>' +
-        '<button type="button" class="std-btn" onclick="document.getElementById('dataJsonTextarea').value=''">クリア</button>' +
+        '<button type="button" class="std-btn" onclick="document.getElementById(\'dataJsonTextarea\').value=\'\'">クリア</button>' +
       '</div>' +
     '</div>' +
     '<div class="section-card">' +
@@ -3167,7 +3161,7 @@ function renderDataTab(container) {
             '</div>' +
             '<div style="font-size:11px;color:var(--text-muted);">' + group.decks.length + 'カテゴリ ・ 計' + bCards + 'カード</div>' +
           '</div>' +
-          '<button type="button" class="std-btn danger ' + (isBArmed ? "confirm-armed" : "") + '" style="padding:5px 9px;font-size:11.5px;" onclick="handleArmOrDeleteBatch('' + escHtml(bKey) + '')">' +
+          '<button type="button" class="std-btn danger ' + (isBArmed ? "confirm-armed" : "") + '" style="padding:5px 9px;font-size:11.5px;" onclick="handleArmOrDeleteBatch(\'' + escHtml(bKey) + '\')">' +
             (isBArmed ? '確定：全削除' : 'この回を丸ごと削除') +
           '</button>' +
         '</div>' +
@@ -3176,11 +3170,11 @@ function renderDataTab(container) {
           const cnt = Array.isArray(d.items) ? d.items.length : 0;
           const isDArmed = armedDeleteKey === ("deck:" + d.deck_id);
           return '<div class="lookup-row" style="margin-bottom:6px;' + (isAct ? "border-color:var(--primary);background:var(--primary-light);" : "") + '">' +
-            '<div class="lookup-link" onclick="selectSavedDeck('' + escHtml(d.deck_id) + '')">' +
+            '<div class="lookup-link" onclick="selectSavedDeck(\'' + escHtml(d.deck_id) + '\')">' +
               '<div style="font-size:12.5px;font-weight:800;">[' + escHtml(normalizeGenreName(d.genre)) + '] ' + cnt + 'カード</div>' +
               '<div style="font-size:11px;color:var(--text-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + escHtml(d.title || d.deck_id) + '</div>' +
             '</div>' +
-            '<button type="button" class="std-btn danger ' + (isDArmed ? "confirm-armed" : "") + '" style="padding:4px 8px;font-size:11px;" onclick="handleArmOrDeleteSingleDeck('' + escHtml(d.deck_id) + '')">' +
+            '<button type="button" class="std-btn danger ' + (isDArmed ? "confirm-armed" : "") + '" style="padding:4px 8px;font-size:11px;" onclick="handleArmOrDeleteSingleDeck(\'' + escHtml(d.deck_id) + '\')">' +
               (isDArmed ? '確定削除' : '削除') +
             '</button>' +
           '</div>';
@@ -3262,19 +3256,15 @@ function copyClipsAsMarkdown(btn) {
 
   const md = list.map(function(c) {
     const it = c.item || {};
-    let out = "### [" + (c.date || "") + " / " + normalizeGenreName(c.genre) + "] " + (it.title || "") + "
-";
-    if (it.summary) out += "- **要約**: " + it.summary + "
-";
+    let out = "### [" + (c.date || "") + " / " + normalizeGenreName(c.genre) + "] " + (it.title || "") + "\n";
+    if (it.summary) out += "- **要約**: " + it.summary + "\n";
     if (Array.isArray(it.deep_analysis)) {
       it.deep_analysis.forEach(function(d) {
-        out += "- **" + (d.heading || "分析") + "**: " + (d.text || d.body || "") + "
-";
+        out += "- **" + (d.heading || "分析") + "**: " + (d.text || d.body || "") + "\n";
       });
     }
     return out;
-  }).join("
-");
+  }).join("\n");
 
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(md).then(function() {
@@ -3316,11 +3306,11 @@ function renderOverviewModal() {
     const nextG = getAdjacentGenreInfo("next");
     const navHeader =
       '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;padding:6px 8px;margin-bottom:8px;border-radius:8px;background:var(--bg-sub);border:1px solid var(--border);font-size:11.5px;">' +
-        '<button type="button" class="swipe-nav-btn" onclick="switchOverviewGenre('prev')" ' + (!prevG ? 'disabled' : '') + '>' +
+        '<button type="button" class="swipe-nav-btn" onclick="switchOverviewGenre(\'prev\')" ' + (!prevG ? 'disabled' : '') + '>' +
           ICONS.chevLeft + ' <span>' + escHtml(prevG ? prevG.genre : '前カテゴリ') + '</span>' +
         '</button>' +
         '<span style="font-weight:800;color:var(--text-main);">[' + escHtml(normalizeGenreName(activeGenre)) + ']</span>' +
-        '<button type="button" class="swipe-nav-btn" onclick="switchOverviewGenre('next')" ' + (!nextG ? 'disabled' : '') + '>' +
+        '<button type="button" class="swipe-nav-btn" onclick="switchOverviewGenre(\'next\')" ' + (!nextG ? 'disabled' : '') + '>' +
           '<span>' + escHtml(nextG ? nextG.genre : '次カテゴリ') + '</span> ' + ICONS.chevRight +
         '</button>' +
       '</div>';
@@ -3363,11 +3353,11 @@ function renderOverviewModal() {
       html += filtered.map(function(c) {
         const it = c.item || {};
         return '<div class="lookup-row">' +
-          '<div class="lookup-link" onclick="openClippedArticle('' + escHtml(c.clip_id) + '')">' +
+          '<div class="lookup-link" onclick="openClippedArticle(\'' + escHtml(c.clip_id) + '\')">' +
             '<div class="overview-rank">★ ' + escHtml(c.date || "") + ' ｜ [' + escHtml(normalizeGenreName(c.genre)) + '] ' + escHtml(c.topic_label || "") + '</div>' +
             '<div class="overview-title">' + escHtml(it.title || "") + '</div>' +
           '</div>' +
-          '<button type="button" class="std-btn danger" style="padding:4px 8px;font-size:11px;" onclick="removeClipById('' + escHtml(c.clip_id) + '')">解除</button>' +
+          '<button type="button" class="std-btn danger" style="padding:4px 8px;font-size:11px;" onclick="removeClipById(\'' + escHtml(c.clip_id) + '\')">解除</button>' +
         '</div>';
       }).join("");
     }
@@ -3407,7 +3397,7 @@ function renderOverviewModal() {
     } else {
       html += '<div style="font-size:11.5px;color:var(--text-muted);margin-bottom:6px;">ヒット件数: ' + hits.length + '件</div>';
       html += hits.map(function(h) {
-        return '<div class="overview-item" onclick="jumpToCrossSearchHit('' + escHtml(h.deckId) + '','' + escHtml(h.genre) + '',' + h.cardIdx + ')">' +
+        return '<div class="overview-item" onclick="jumpToCrossSearchHit(\'' + escHtml(h.deckId) + '\',\'' + escHtml(h.genre) + '\',' + h.cardIdx + ')">' +
           '<div class="overview-rank">' + escHtml(h.date) + ' ｜ [' + escHtml(h.genre) + '] ' + escHtml(h.topicLabel) + '</div>' +
           '<div class="overview-title">' + escHtml(h.title) + '</div>' +
         '</div>';
@@ -3503,10 +3493,10 @@ function openEntityModal(type, idx) {
     const gUrl = "https://www.google.com/search?q=" + encodeURIComponent(word);
     const wUrl = "https://ja.wikipedia.org/w/index.php?search=" + encodeURIComponent(word);
     html += '<div class="form-row" style="margin-top:12px;margin-bottom:0;">' +
-      '<button type="button" class="std-btn primary" onclick="addLookupWord('' + escHtml(word) + ''); this.textContent='✓ 追加済み';">＋ 後で検索リスト</button>' +
+      '<button type="button" class="std-btn primary" onclick="addLookupWord(\'' + escHtml(word) + '\'); this.textContent=\'✓ 追加済み\';">＋ 後で検索リスト</button>' +
       '<a class="std-btn" style="text-decoration:none;" href="' + escHtml(gUrl) + '" target="_blank" rel="noopener noreferrer">Google検索</a>' +
       '<a class="std-btn" style="text-decoration:none;" href="' + escHtml(wUrl) + '" target="_blank" rel="noopener noreferrer">Wikipedia</a>' +
-      '<button type="button" class="std-btn" onclick="openCrossSearchForWord('' + escHtml(word) + '')">過去カード逆引き</button>' +
+      '<button type="button" class="std-btn" onclick="openCrossSearchForWord(\'' + escHtml(word) + '\')">過去カード逆引き</button>' +
     '</div>';
   }
 
