@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<title>Market Deep Study Deck</title>
+<title>Market Deep Study Deck (4-Horizon)</title>
 <style>
   :root {
     --bg-body: #f4f6f9;
@@ -386,7 +386,7 @@
     cursor: default;
   }
 
-  /* Hero Card & Market Vital Bar */
+  /* Hero Card */
   .hero-card {
     background: var(--bg-card);
     border-radius: var(--radius);
@@ -470,6 +470,65 @@
     font-weight: 800;
     line-height: 1.42;
     margin: 0 0 10px 0;
+  }
+
+  /* 4-Horizon Matrix Strip (1日 / 1週間 / 1ヶ月 / 1年) */
+  .horizon-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+    margin-bottom: 10px;
+  }
+  .horizon-box {
+    background: var(--bg-sub);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 6px 5px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    min-width: 0;
+  }
+  .horizon-box.is-hot {
+    background: var(--lose-bg);
+    border-color: rgba(220, 38, 38, 0.35);
+    color: var(--lose-text);
+  }
+  .horizon-box.is-warm {
+    background: var(--kw-bg);
+    border-color: rgba(217, 119, 6, 0.35);
+    color: var(--kw-text);
+  }
+  .horizon-box.is-cool {
+    background: var(--win-bg);
+    border-color: rgba(22, 163, 74, 0.35);
+    color: var(--win-text);
+  }
+  .horizon-box.is-cold {
+    background: var(--person-bg);
+    border-color: rgba(2, 132, 199, 0.35);
+    color: var(--person-text);
+  }
+  .horizon-period {
+    font-size: 10px;
+    font-weight: 800;
+    opacity: 0.85;
+  }
+  .horizon-val {
+    font-size: 12.5px;
+    font-weight: 900;
+    line-height: 1.2;
+    word-break: break-word;
+  }
+  .horizon-tag {
+    font-size: 9.5px;
+    font-weight: 800;
+    opacity: 0.9;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   /* Market Health / Vital Check Grid */
@@ -1370,7 +1429,7 @@
 <nav class="bottom-tabs" id="bottomTabs">
   <button type="button" class="tab-btn active" data-tab="analysis" onclick="switchTab('analysis')">
     <svg class="svg-icon svg-icon-lg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-    <span>行間・需給</span>
+    <span>要因・需給</span>
   </button>
   <button type="button" class="tab-btn" data-tab="connect" onclick="switchTab('connect')">
     <svg class="svg-icon svg-icon-lg" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
@@ -1378,7 +1437,7 @@
   </button>
   <button type="button" class="tab-btn" data-tab="essay" onclick="switchTab('essay')">
     <svg class="svg-icon svg-icon-lg" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
-    <span>是正・家計</span>
+    <span>政策・家計</span>
   </button>
   <button type="button" class="tab-btn" data-tab="journalism" onclick="switchTab('journalism')">
     <svg class="svg-icon svg-icon-lg" viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
@@ -1423,7 +1482,7 @@
 
 <script>
 // ==========================================
-// 1. Storage & Domain Constants (Market Deck v1)
+// 1. Storage & Domain Constants (Market Deck v3 - 4-Horizon Edition)
 // ==========================================
 const STORAGE_KEYS = {
   DECKS: "market_deck_v1_decks",
@@ -1441,7 +1500,7 @@ const GENRE_ORDER = [
   "1F：為替・エネルギー",
   "1F：金属・建材・穀物",
   "2F：日本株・国内産業",
-  "是正・家計・アノマリー"
+  "政策・家計・市場構造"
 ];
 
 function safeGet(key, fallback) {
@@ -1553,7 +1612,7 @@ function normalizeGenreName(g) {
   if (s.indexOf("為替") !== -1 || s.indexOf("エネルギー") !== -1) return "1F：為替・エネルギー";
   if (s.indexOf("金属") !== -1 || s.indexOf("建材") !== -1 || s.indexOf("穀物") !== -1 || s.indexOf("食料") !== -1) return "1F：金属・建材・穀物";
   if (s.indexOf("2F") !== -1 || s.indexOf("日本株") !== -1 || s.indexOf("国内") !== -1 || s.indexOf("セクター") !== -1) return "2F：日本株・国内産業";
-  if (s.indexOf("是正") !== -1 || s.indexOf("家計") !== -1 || s.indexOf("アノマリー") !== -1 || s.indexOf("裏事情") !== -1) return "是正・家計・アノマリー";
+  if (s.indexOf("政策") !== -1 || s.indexOf("是正") !== -1 || s.indexOf("家計") !== -1 || s.indexOf("アノマリー") !== -1 || s.indexOf("市場構造") !== -1) return "政策・家計・市場構造";
   return s;
 }
 
@@ -1841,9 +1900,11 @@ function renderGenreAndRankScrollers() {
     const isAct = idx === currentCardIndex;
     const clipped = isArticleClipped(deck, item, idx);
     const label = item.topic_label || item.short_title || (item.title ? item.title.slice(0, 12) : ("テーマ" + (idx + 1)));
-    const delta = item.change_pct ? (' <span class="chip-delta">' + escHtml(item.change_pct) + '</span>') : "";
+    const hm = item.horizon_matrix || {};
+    const delta = (hm.d1 && hm.d1.val) ? hm.d1.val : (item.change_pct || "");
+    const deltaHtml = delta ? (' <span class="chip-delta">' + escHtml(delta) + '</span>') : "";
     return '<button type="button" class="rank-chip ' + (isAct ? "active" : "") + '" onclick="selectCardIndex(' + idx + ')">' +
-      (clipped ? '<span class="clip-star">★</span>' : '') + escHtml(label) + delta +
+      (clipped ? '<span class="clip-star">★</span>' : '') + escHtml(label) + deltaHtml +
     '</button>';
   }).join("");
 
@@ -1976,7 +2037,7 @@ function openRandomArticle() {
 }
 
 // ==========================================
-// 4. Main Rendering (Market Deep Study Deck)
+// 4. Main Rendering (4-Horizon Market Deck)
 // ==========================================
 function renderCitation(label, url, factType) {
   if (!label && !url && !factType) return "";
@@ -1991,10 +2052,43 @@ function renderCitation(label, url, factType) {
 
 function getVitalPillClass(cond) {
   const s = String(cond || "");
-  if (s.indexOf("高熱") !== -1 || s.indexOf("警報") !== -1 || s.indexOf("過熱") !== -1 || s.indexOf("異常") !== -1) return "vital-hot";
+  if (s.indexOf("高熱") !== -1 || s.indexOf("警報") !== -1 || s.indexOf("過熱") !== -1 || s.indexOf("異常") !== -1 || s.indexOf("高値圏") !== -1) return "vital-hot";
   if (s.indexOf("微熱") !== -1 || s.indexOf("警戒") !== -1 || s.indexOf("やや") !== -1) return "vital-warm";
-  if (s.indexOf("低体温") !== -1 || s.indexOf("不況") !== -1 || s.indexOf("売られ") !== -1) return "vital-cold";
+  if (s.indexOf("低体温") !== -1 || s.indexOf("不況") !== -1 || s.indexOf("売られ") !== -1 || s.indexOf("大特価") !== -1) return "vital-cold";
   return "vital-normal";
+}
+
+function getHorizonBoxClass(badge) {
+  const b = String(badge || "");
+  if (b.indexOf("警報") !== -1) return "is-hot";
+  if (b.indexOf("値上がり") !== -1) return "is-warm";
+  if (b.indexOf("大特価") !== -1) return "is-cold";
+  if (b.indexOf("値下がり") !== -1) return "is-cool";
+  return "";
+}
+
+function renderHorizonMatrix(hm) {
+  if (!hm || typeof hm !== "object") return "";
+  const periods = [
+    { key: "d1", label: "1日" },
+    { key: "w1", label: "1週間" },
+    { key: "m1", label: "1ヶ月" },
+    { key: "y1", label: "1年" }
+  ];
+  const hasAny = periods.some(function(p) { return hm[p.key] && (hm[p.key].val || hm[p.key].badge); });
+  if (!hasAny) return "";
+
+  return '<div class="horizon-grid">' +
+    periods.map(function(p) {
+      const cell = hm[p.key] || {};
+      const cls = getHorizonBoxClass(cell.badge);
+      return '<div class="horizon-box ' + cls + '">' +
+        '<span class="horizon-period">' + p.label + '</span>' +
+        '<span class="horizon-val">' + escHtml(cell.val || "—") + '</span>' +
+        '<span class="horizon-tag">' + escHtml(cell.badge || "安定") + '</span>' +
+      '</div>';
+    }).join("") +
+  '</div>';
 }
 
 function renderW5H1List(wObj, item) {
@@ -2037,7 +2131,7 @@ function renderMain() {
         '<div class="empty-state-card">' +
           '<div class="empty-icon-wrap">' + ICONS.db + '</div>' +
           '<h2 class="empty-title">市況学習データがまだ登録されていません</h2>' +
-          '<p class="empty-desc">フッター右端の「JSON読込」タブから、市況館スクショを元に生成したJSONを取り込むと即座に学習デッキが展開されます。</p>' +
+          '<p class="empty-desc">フッター右端の「JSON読込」タブから、4時間軸スクショ（1日・1週間・1ヶ月・1年）を元に生成したJSONを取り込むと即座に学習デッキが展開されます。</p>' +
           '<button type="button" class="empty-cta-btn" onclick="switchTab(\'data\')">' +
             ICONS.db + ' <span>JSONデータを読み込む</span>' +
           '</button>' +
@@ -2089,25 +2183,27 @@ function renderMain() {
     ? (items[nextIdx].topic_label || '次のカード')
     : (nextGenreInfo ? (nextGenreInfo.genre) : '次のカード');
 
+  const horizonHtml = renderHorizonMatrix(item.horizon_matrix);
+
   // Health / Vital Check Box
   const hc = item.health_check || {};
   const hasVital = hc.current_value || hc.healthy_range || hc.danger_line || hc.condition || item.change_pct;
   const vitalHtml = hasVital
     ? '<div class="vital-grid">' +
         '<div class="vital-cell">' +
-          '<span class="vital-label">現在値・騰落</span>' +
-          '<span class="vital-val">' + escHtml(hc.current_value || "指標全体") + (item.change_pct ? ' (' + escHtml(item.change_pct) + ')' : '') + '</span>' +
+          '<span class="vital-label">現在水準・位置づけ</span>' +
+          '<span class="vital-val">' + escHtml(hc.current_value || "指標全体") + '</span>' +
         '</div>' +
         '<div class="vital-cell">' +
-          '<span class="vital-label">相場体温・重要度</span>' +
-          '<span class="vital-pill ' + getVitalPillClass(hc.condition || item.alert_badge) + '">' + escHtml(hc.condition || item.alert_badge || "平熱（標準）") + '</span>' +
+          '<span class="vital-label">中長期の状態判定</span>' +
+          '<span class="vital-pill ' + getVitalPillClass(hc.condition || item.alert_badge) + '">' + escHtml(hc.condition || item.alert_badge || "標準レンジ") + '</span>' +
         '</div>' +
         '<div class="vital-cell">' +
-          '<span class="vital-label">健全・標準レンジ（平熱）</span>' +
+          '<span class="vital-label">標準的な均衡レンジ</span>' +
           '<span class="vital-val">' + escHtml(hc.healthy_range || "構造要因により変動") + '</span>' +
         '</div>' +
         '<div class="vital-cell">' +
-          '<span class="vital-label">異常値・警戒ライン</span>' +
+          '<span class="vital-label">警戒すべき過熱・急落ライン</span>' +
           '<span class="vital-val">' + escHtml(hc.danger_line || "急変時は要注意") + '</span>' +
         '</div>' +
       '</div>'
@@ -2134,6 +2230,7 @@ function renderMain() {
         '</button>' +
       '</div>' +
       '<h1 class="hero-title">' + escHtml(item.title || "") + '</h1>' +
+      horizonHtml +
       vitalHtml +
       '<div class="legend-row">' +
         '<span><span class="hl-kw">黄</span>＝用語・指標</span>' +
@@ -2148,12 +2245,12 @@ function renderMain() {
   let bodyHtml = "";
 
   // ==========================================
-  // TAB 1: 行間・需給（なぜそうなるか / 教科書vs現実 / 損得 / 平熱の根拠）
+  // TAB 1: 要因・需給
   // ==========================================
   if (currentTab === "analysis") {
     if (Array.isArray(item.deep_analysis) && item.deep_analysis.length > 0) {
       bodyHtml += '<div class="section-card">' +
-        '<h2 class="section-title"><span class="section-title-left">' + ICONS.search + ' <span>行間解説・需給メカニズム（一般論＋直近推測）</span></span></h2>' +
+        '<h2 class="section-title"><span class="section-title-left">' + ICONS.search + ' <span>価格変動の背景・需給メカニズム（短期vs長期）</span></span></h2>' +
         item.deep_analysis.map(function(a) {
           const txt = a.text || a.body || "";
           return '<div class="analysis-item">' +
@@ -2169,22 +2266,22 @@ function renderMain() {
     if (item.textbook_vs_reality && (item.textbook_vs_reality.textbook || item.textbook_vs_reality.reality)) {
       const tr = item.textbook_vs_reality;
       bodyHtml += '<div class="section-card">' +
-        '<h2 class="section-title"><span class="section-title-left">' + ICONS.pulse + ' <span>教科書的な解説と現実との乖離</span></span></h2>' +
+        '<h2 class="section-title"><span class="section-title-left">' + ICONS.pulse + ' <span>教科書的な理論と現実の市場とのズレ</span></span></h2>' +
         (tr.textbook
-          ? '<div class="sub-card"><div class="sub-card-head"><span class="fact-pill">教科書のセオリー</span></div><div style="font-size:calc(var(--base-font) - 1px);">' + highlightEntities(tr.textbook, item) + '</div></div>'
+          ? '<div class="sub-card"><div class="sub-card-head"><span class="fact-pill">教科書の基本理論</span></div><div style="font-size:calc(var(--base-font) - 1px);">' + highlightEntities(tr.textbook, item) + '</div></div>'
           : '') +
         (tr.reality
-          ? '<div class="gap-box"><div class="gap-label">現実の市場で起きているねじれ・乖離</div><div style="font-size:calc(var(--base-font) - 1px);">' + highlightEntities(tr.reality, item) + '</div>' + renderW5H1List(tr.w5h1, item) + '</div>'
+          ? '<div class="gap-box"><div class="gap-label">実際の市場で起きている動き・乖離</div><div style="font-size:calc(var(--base-font) - 1px);">' + highlightEntities(tr.reality, item) + '</div>' + renderW5H1List(tr.w5h1, item) + '</div>'
           : '') +
       '</div>';
     }
 
     if (Array.isArray(item.player_impacts) && item.player_impacts.length > 0) {
       bodyHtml += '<div class="section-card">' +
-        '<h2 class="section-title"><span class="section-title-left"><span>誰が嬉しくて、誰が損するか（プレイヤー損得）</span></span></h2>' +
+        '<h2 class="section-title"><span class="section-title-left"><span>主体別のメリット・デメリット（損得構造）</span></span></h2>' +
         item.player_impacts.map(function(p) {
           const st = p.stance || "";
-          const stCls = (st.indexOf("得") !== -1 || st.indexOf("嬉") !== -1 || st.indexOf("勝") !== -1) ? "stance-win" : ((st.indexOf("損") !== -1 || st.indexOf("苦") !== -1 || st.indexOf("敗") !== -1) ? "stance-lose" : "stance-mid");
+          const stCls = (st.indexOf("得") !== -1 || st.indexOf("メリ") !== -1 || st.indexOf("追") !== -1) ? "stance-win" : ((st.indexOf("損") !== -1 || st.indexOf("デメ") !== -1 || st.indexOf("逆") !== -1) ? "stance-lose" : "stance-mid");
           return '<div class="sub-card">' +
             '<div class="sub-card-head">' +
               '<span>' + highlightEntities(p.player || "", item) + '</span>' +
@@ -2199,12 +2296,12 @@ function renderMain() {
 
     if (Array.isArray(item.market_notes) && item.market_notes.length > 0) {
       bodyHtml += '<div class="section-card gossip-card">' +
-        '<h2 class="section-title" style="color:var(--gossip-accent);"><span class="section-title-left"><span>投機マネー・アノマリー・裏事情メモ</span></span></h2>' +
+        '<h2 class="section-title" style="color:var(--gossip-accent);"><span class="section-title-left"><span>市場の需給メモ・取引の仕組み</span></span></h2>' +
         item.market_notes.map(function(g) {
-          const isR = (g.fact_type || "").indexOf("思惑") !== -1 || (g.fact_type || "").indexOf("噂") !== -1;
+          const isR = (g.fact_type || "").indexOf("思惑") !== -1 || (g.fact_type || "").indexOf("推測") !== -1;
           return '<div class="sub-card">' +
             '<div class="sub-card-head">' +
-              '<span class="' + (isR ? "rumor-pill" : "fact-pill") + '">' + escHtml(g.fact_type || "市場文脈") + '</span>' +
+              '<span class="' + (isR ? "rumor-pill" : "fact-pill") + '">' + escHtml(g.fact_type || "市場構造") + '</span>' +
               '<span>' + escHtml(g.topic || "") + '</span>' +
             '</div>' +
             '<div style="font-size:calc(var(--base-font) - 1px);">' + highlightEntities(g.detail || "", item) + '</div>' +
@@ -2219,7 +2316,7 @@ function renderMain() {
     const kList = item.keywords || [];
     if (pList.length > 0 || sList.length > 0 || kList.length > 0) {
       bodyHtml += '<div class="section-card">' +
-        '<h2 class="section-title"><span class="section-title-left"><span>用語・プレイヤー・連動セクター辞典（タップで詳細）</span></span></h2>' +
+        '<h2 class="section-title"><span class="section-title-left"><span>用語・プレイヤー・関連セクター辞典（タップで詳細）</span></span></h2>' +
         '<div class="entity-grid">';
       pList.forEach(function(p, idx) {
         bodyHtml += '<div class="entity-box" onclick="openEntityModal(\'person\',' + idx + ')">' +
@@ -2249,12 +2346,12 @@ function renderMain() {
   }
 
   // ==========================================
-  // TAB 2: 波及・歴史（何に波及するか / 相関関係 / 歴史）
+  // TAB 2: 波及・歴史
   // ==========================================
   if (currentTab === "connect") {
     if (Array.isArray(item.spillovers) && item.spillovers.length > 0) {
       bodyHtml += '<div class="section-card">' +
-        '<h2 class="section-title"><span class="section-title-left">' + ICONS.link + ' <span>1F→2F 波及ルート・因果チェーン</span></span></h2>' +
+        '<h2 class="section-title"><span class="section-title-left">' + ICONS.link + ' <span>川上から川下（1F→2F・実体経済）への波及経路</span></span></h2>' +
         item.spillovers.map(function(c) {
           return '<div class="connect-box">' +
             '<h3 class="connect-title">' + ICONS.pin + ' <span>' + escHtml(c.title || "") + '</span></h3>' +
@@ -2269,7 +2366,7 @@ function renderMain() {
 
     if (Array.isArray(item.correlations) && item.correlations.length > 0) {
       bodyHtml += '<div class="section-card">' +
-        '<h2 class="section-title"><span class="section-title-left"><span>指標間の相関・逆相関・ねじれ関係</span></span></h2>' +
+        '<h2 class="section-title"><span class="section-title-left"><span>指標間の相関・逆相関・時間軸のズレ</span></span></h2>' +
         item.correlations.map(function(r) {
           return '<div class="sub-card">' +
             '<div class="sub-card-head">' +
@@ -2286,7 +2383,7 @@ function renderMain() {
 
     if (Array.isArray(item.history_parallels) && item.history_parallels.length > 0) {
       bodyHtml += '<div class="section-card">' +
-        '<h2 class="section-title"><span class="section-title-left">' + ICONS.clock + ' <span>歴史の鏡（過去の類似局面との比較）</span></span></h2>' +
+        '<h2 class="section-title"><span class="section-title-left">' + ICONS.clock + ' <span>過去の類似局面・歴史的事例との比較</span></span></h2>' +
         item.history_parallels.map(function(h) {
           return '<div class="analysis-item">' +
             '<h3 class="analysis-heading"><span class="analysis-bullet"></span><span>' + escHtml(h.era_event || "") + '</span></h3>' +
@@ -2304,21 +2401,21 @@ function renderMain() {
   }
 
   // ==========================================
-  // TAB 3: 是正・家計（神様の理想vs現実ギャップ / 一般家計の行動 / 記述・クイズ）
+  // TAB 3: 政策・家計
   // ==========================================
   if (currentTab === "essay") {
-    const ic = item.ideal_correction || null;
+    const ic = item.policy_reality || item.ideal_correction || null;
     if (ic && (ic.ideal_goal || ic.reality_landing || ic.gap_reason)) {
       bodyHtml += '<div class="section-card ideal-card">' +
-        '<h2 class="section-title" style="color:var(--accent);"><span class="section-title-left">' + ICONS.pulse + ' <span>理想のゲーム手法（神様の是正）と現実との乖離</span></span></h2>' +
+        '<h2 class="section-title" style="color:var(--accent);"><span class="section-title-left">' + ICONS.pulse + ' <span>政策・市場の理想的な着地と現実とのギャップ</span></span></h2>' +
         (ic.ideal_goal
-          ? '<div class="connect-box"><div class="connect-title">神様の理想シナリオ（ターゲット・手法・期間）</div><p class="connect-detail">' + highlightEntities(ic.ideal_goal, item) + '</p></div>'
+          ? '<div class="connect-box"><div class="connect-title">望ましいソフトランディングの条件・目標</div><p class="connect-detail">' + highlightEntities(ic.ideal_goal, item) + '</p></div>'
           : '') +
         (ic.reality_landing
-          ? '<div class="sub-card"><div class="sub-card-head"><span class="fact-pill">実際の落とし所（現実の着地点）</span></div><div style="font-size:calc(var(--base-font) - 1px);">' + highlightEntities(ic.reality_landing, item) + '</div></div>'
+          ? '<div class="sub-card"><div class="sub-card-head"><span class="fact-pill">現実的な着地点・妥協ライン</span></div><div style="font-size:calc(var(--base-font) - 1px);">' + highlightEntities(ic.reality_landing, item) + '</div></div>'
           : '') +
         (ic.gap_reason
-          ? '<div class="gap-box"><div class="gap-label">なぜ理想通りにいかないのか（構造ギャップ）</div><div style="font-size:calc(var(--base-font) - 1px);">' + highlightEntities(ic.gap_reason, item) + '</div>' + renderW5H1List(ic.w5h1, item) + '</div>'
+          ? '<div class="gap-box"><div class="gap-label">理想通りに進まない構造的な理由</div><div style="font-size:calc(var(--base-font) - 1px);">' + highlightEntities(ic.gap_reason, item) + '</div>' + renderW5H1List(ic.w5h1, item) + '</div>'
           : '') +
       '</div>';
     }
@@ -2326,12 +2423,12 @@ function renderMain() {
     const hh = item.household_impact || null;
     if (hh && (hh.reality_check || hh.micro_actions)) {
       bodyHtml += '<div class="section-card household-card">' +
-        '<h2 class="section-title"><span class="section-title-left">' + ICONS.home + ' <span>一般家計への影響と暮らしの中のミクロ行動</span></span></h2>' +
+        '<h2 class="section-title"><span class="section-title-left">' + ICONS.home + ' <span>一般家計への影響と暮らしの中の具体的な対応</span></span></h2>' +
         (hh.reality_check
-          ? '<div class="sub-card"><div class="sub-card-head"><span class="stance-mid">家計のリアル（平気か、キツいか）</span></div><div style="font-size:calc(var(--base-font) - 1px);">' + highlightEntities(hh.reality_check, item) + '</div></div>'
+          ? '<div class="sub-card"><div class="sub-card-head"><span class="stance-mid">家計への実際の影響度</span></div><div style="font-size:calc(var(--base-font) - 1px);">' + highlightEntities(hh.reality_check, item) + '</div></div>'
           : '') +
         (Array.isArray(hh.micro_actions) && hh.micro_actions.length > 0
-          ? '<div style="margin-top:8px;"><div style="font-size:12.5px;font-weight:800;margin-bottom:6px;color:var(--primary);">個人がとるべき具体的行動（ミクロ防衛策）</div>' +
+          ? '<div style="margin-top:8px;"><div style="font-size:12.5px;font-weight:800;margin-bottom:6px;color:var(--primary);">個人がとれる現実的な対策・行動</div>' +
             hh.micro_actions.map(function(act) {
               return '<div class="sub-card"><div style="font-size:calc(var(--base-font) - 1px);">' + highlightEntities(act, item) + '</div></div>';
             }).join("") + '</div>'
@@ -2348,14 +2445,14 @@ function renderMain() {
       const eKws = Array.isArray(essay.keywords) ? essay.keywords : [];
 
       bodyHtml += '<div class="section-card">' +
-        '<h2 class="section-title"><span class="section-title-left">' + ICONS.pen + ' <span>思考整理・総合記述演習（小問＋本問）</span></span></h2>';
+        '<h2 class="section-title"><span class="section-title-left">' + ICONS.pen + ' <span>理解度チェック・記述演習（小問＋総合問題）</span></span></h2>';
 
       subQs.forEach(function(sq, idx) {
         bodyHtml += '<div class="essay-block">' +
           '<div class="essay-label">' + escHtml(sq.label || ("小問" + (idx + 1))) + '</div>' +
           '<p class="essay-prompt">' + escHtml(sq.prompt || "") + '</p>' +
           '<button type="button" class="toggle-btn" onclick="toggleDrawer(\'sq_' + idx + '\', this)">' +
-            '<span>模範解答を見る</span>' +
+            '<span>解答例を見る</span>' +
             '<span class="arrow">▼ 開く</span>' +
           '</button>' +
           '<div class="answer-drawer" id="sq_' + idx + '">' + highlightEntities(sq.answer || "", item) + '</div>' +
@@ -2367,7 +2464,7 @@ function renderMain() {
           '<div class="essay-label">' + escHtml(mainQ.label || "総合考察（800字想定）") + '</div>' +
           '<p class="essay-prompt">' + escHtml(mainQ.prompt || "") + '</p>' +
           '<button type="button" class="toggle-btn" onclick="toggleDrawer(\'main_q\', this)">' +
-            '<span>本問の完全模範解答を見る</span>' +
+            '<span>総合問題の解答例を見る</span>' +
             '<span class="arrow">▼ 開く</span>' +
           '</button>' +
           '<div class="answer-drawer" id="main_q">' + highlightEntities(mainQ.answer || "", item) + '</div>' +
@@ -2376,7 +2473,7 @@ function renderMain() {
 
       if (eKws.length > 0) {
         bodyHtml += '<h3 style="font-size:13px;font-weight:800;margin:12px 0 6px;display:flex;align-items:center;gap:5px;color:var(--primary);">' +
-          ICONS.key + ' <span>重要経済ターム（タップで後で検索へ追加）</span>' +
+          ICONS.key + ' <span>重要経済用語（タップで後で検索へ追加）</span>' +
         '</h3>' +
         '<div class="keyword-list">' +
           eKws.map(function(k) {
@@ -2387,7 +2484,7 @@ function renderMain() {
 
       if (deepPt && (deepPt.title || deepPt.example)) {
         bodyHtml += '<div class="deep-point-box">' +
-          '<h4 class="deep-point-title">' + ICONS.bulb + ' <span>反例・トレードオフ視点：' + escHtml(deepPt.title || "") + '</span></h4>' +
+          '<h4 class="deep-point-title">' + ICONS.bulb + ' <span>補足論点・反対視点：' + escHtml(deepPt.title || "") + '</span></h4>' +
           '<p class="deep-point-text">' + highlightEntities(deepPt.example || "", item) + '</p>' +
         '</div>';
       }
@@ -2397,7 +2494,7 @@ function renderMain() {
 
     if (Array.isArray(item.quizzes) && item.quizzes.length > 0) {
       bodyHtml += '<div class="section-card">' +
-        '<h2 class="section-title"><span class="section-title-left"><span>経済学・金融リテラシークイズ</span></span></h2>' +
+        '<h2 class="section-title"><span class="section-title-left"><span>経済学・金融知識クイズ</span></span></h2>' +
         item.quizzes.map(function(qz, qIdx) {
           return '<div class="sub-card" id="quizBox_' + qIdx + '">' +
             '<div class="sub-card-head">' +
@@ -2419,18 +2516,18 @@ function renderMain() {
     }
 
     if (!bodyHtml) {
-      bodyHtml = '<div class="section-card"><p style="color:var(--text-muted);margin:0;">是正・家計・演習データはありません。</p></div>';
+      bodyHtml = '<div class="section-card"><p style="color:var(--text-muted);margin:0;">政策・家計・演習データはありません。</p></div>';
     }
   }
 
   // ==========================================
-  // TAB 4: 展望・取材（今後どうなるか / 最重要vsノイズ / 現場取材カンペ）
+  // TAB 4: 展望・取材
   // ==========================================
   if (currentTab === "journalism") {
     const out = item.outlook || null;
     if (out && (out.short_term || out.mid_term || out.long_term || out.signal_vs_noise)) {
       bodyHtml += '<div class="section-card">' +
-        '<h2 class="section-title"><span class="section-title-left">' + ICONS.clock + ' <span>今後の展望（時間軸別シナリオ＆注目指標）</span></span></h2>' +
+        '<h2 class="section-title"><span class="section-title-left">' + ICONS.clock + ' <span>今後の見通し（時間軸別シナリオ＆注目指標）</span></span></h2>' +
         (out.short_term
           ? '<div class="sub-card"><div class="sub-card-head"><span class="stance-lose">短期（〜3ヶ月）</span></div><div style="font-size:calc(var(--base-font) - 1px);">' + highlightEntities(out.short_term, item) + '</div></div>'
           : '') +
@@ -2438,10 +2535,10 @@ function renderMain() {
           ? '<div class="sub-card"><div class="sub-card-head"><span class="stance-mid">中期（3〜12ヶ月）</span></div><div style="font-size:calc(var(--base-font) - 1px);">' + highlightEntities(out.mid_term, item) + '</div></div>'
           : '') +
         (out.long_term
-          ? '<div class="sub-card"><div class="sub-card-head"><span class="stance-win">長期（1年以上・構造定着）</span></div><div style="font-size:calc(var(--base-font) - 1px);">' + highlightEntities(out.long_term, item) + '</div></div>'
+          ? '<div class="sub-card"><div class="sub-card-head"><span class="stance-win">長期（1年以上）</span></div><div style="font-size:calc(var(--base-font) - 1px);">' + highlightEntities(out.long_term, item) + '</div></div>'
           : '') +
         (out.signal_vs_noise
-          ? '<div class="gap-box"><div class="gap-label">最重要シグナル vs 気にしなくていいノイズ</div><div style="font-size:calc(var(--base-font) - 1px);">' + highlightEntities(out.signal_vs_noise, item) + '</div></div>'
+          ? '<div class="gap-box"><div class="gap-label">重視すべき変化 vs 気にしなくてよい短期変動</div><div style="font-size:calc(var(--base-font) - 1px);">' + highlightEntities(out.signal_vs_noise, item) + '</div></div>'
           : '') +
         renderW5H1List(out.w5h1, item) +
       '</div>';
@@ -2456,7 +2553,7 @@ function renderMain() {
     if (prep.length > 0 || policy || ortho.length > 0 || deepQ.length > 0) {
       bodyHtml += '<div style="display:flex;justify-content:flex-end;margin-bottom:8px;">' +
         '<button type="button" class="std-btn primary" onclick="copyJournalismNotes(this)">' +
-          ICONS.copy + ' <span>現場ヒアリングメモを一括コピー</span>' +
+          ICONS.copy + ' <span>取材メモを一括コピー</span>' +
         '</button>' +
       '</div>';
     }
@@ -2469,7 +2566,7 @@ function renderMain() {
           '<ul class="prep-list">' + prep.map(function(p) { return '<li>' + highlightEntities(p, item) + '</li>'; }).join("") + '</ul>';
       }
       if (policy) {
-        bodyHtml += '<h3 style="font-size:13px;font-weight:800;margin:12px 0 6px;">実体経済への波及チェック視点</h3>' +
+        bodyHtml += '<h3 style="font-size:13px;font-weight:800;margin:12px 0 6px;">実体経済への影響チェック視点</h3>' +
           '<div class="policy-box">' + highlightEntities(policy, item) + '</div>';
       }
       bodyHtml += '</div>';
@@ -2490,7 +2587,7 @@ function renderMain() {
 
     if (deepQ.length > 0) {
       bodyHtml += '<div class="section-card">' +
-        '<h2 class="section-title"><span class="section-title-left">' + ICONS.flame + ' <span>深掘り・価格転嫁とボトルネック質問（意図常時表示）</span></span></h2>' +
+        '<h2 class="section-title"><span class="section-title-left">' + ICONS.flame + ' <span>深掘り・価格転嫁と現場課題の質問（意図常時表示）</span></span></h2>' +
         deepQ.map(function(dq) {
           const qStr = dq.q || dq.question || "";
           return '<div class="q-card deep">' +
@@ -2539,7 +2636,7 @@ function copyJournalismNotes(btn) {
 
   let lines = [];
   lines.push("【" + (deck.date || "") + " " + normalizeGenreName(deck.genre) + "】" + (item.title || ""));
-  if (policy) lines.push("\n■ 実体経済への波及チェック視点\n" + policy);
+  if (policy) lines.push("\n■ 実体経済への影響チェック視点\n" + policy);
   if (prep.length > 0) {
     lines.push("\n■ 確認すべき一次統計・データ");
     prep.forEach(function(p) { lines.push("・" + p); });
@@ -2552,7 +2649,7 @@ function copyJournalismNotes(btn) {
     });
   }
   if (deepQ.length > 0) {
-    lines.push("\n■ 深掘り・ボトルネック質問");
+    lines.push("\n■ 深掘り・現場課題の質問");
     deepQ.forEach(function(q, i) {
       lines.push((i + 1) + ". " + (q.q || q.question || ""));
       if (q.intent) lines.push("   （意図：" + q.intent + "）");
@@ -2801,7 +2898,7 @@ function expandObjectToDecks(obj, hint, allowAutoMerge) {
   if (Array.isArray(obj.items)) items = obj.items;
   else if (Array.isArray(obj.cards)) items = obj.cards;
   else if (Array.isArray(obj.articles)) items = obj.articles;
-  else if (obj.title && (obj.summary || obj.deep_analysis || obj.ideal_correction)) items = [obj];
+  else if (obj.title && (obj.summary || obj.deep_analysis || obj.policy_reality || obj.ideal_correction)) items = [obj];
 
   if (!Array.isArray(items) || items.length === 0) return [];
 
@@ -3064,7 +3161,7 @@ function handleArmOrWipeAllDecks() {
 
 function exportFullBackup() {
   const payload = {
-    backup_version: 1,
+    backup_version: 2,
     exported_at: new Date().toISOString(),
     decks: allDecks,
     clips: clippedArticles,
@@ -3112,13 +3209,13 @@ function renderDataTab(container) {
       ? '<div style="background:var(--win-bg);color:var(--win-text);border:1px solid #16a34a;border-radius:10px;padding:9px 12px;margin-bottom:10px;font-size:12px;font-weight:700;">' + escHtml(lastImportBanner) + '</div>'
       : '') +
     '<div class="section-card">' +
-      '<h2 class="section-title"><span class="section-title-left">' + ICONS.db + ' <span>市況JSON読み込み（2段階自動統合対応）</span></span></h2>' +
-      '<p style="font-size:12px;color:var(--text-muted);margin:0 0 10px 0;">同じ日付・時間帯の後半カテゴリJSON（金属・穀物／2F日本株／是正・家計）を読み込むと、自動的に同じ回へ統合されます。</p>' +
+      '<h2 class="section-title"><span class="section-title-left">' + ICONS.db + ' <span>市況JSON読み込み（4時間軸対応・2段階自動統合）</span></span></h2>' +
+      '<p style="font-size:12px;color:var(--text-muted);margin:0 0 10px 0;">同じ日付・時間帯の後半カテゴリJSON（金属・穀物／2F日本株／政策・家計）を読み込むと、自動的に同じ回へ統合されます。</p>' +
       '<div class="form-row">' +
         '<label class="std-btn primary" style="cursor:pointer;">JSONファイル選択<input type="file" accept=".json,application/json,text/plain" multiple style="display:none;" onchange="handleJsonFileUpload(event)"></label>' +
         '<button type="button" class="std-btn" onclick="exportFullBackup()">PC連携出力 (' + allDecks.length + '件 / ★' + clippedArticles.length + ')</button>' +
       '</div>' +
-      '<textarea id="dataJsonTextarea" class="std-textarea" placeholder=\'{"date": "2026-12-03", "slot": "夕方", "genres": {"全体総括・相関": [...], "1F：為替・エネルギー": [...]}}\'></textarea>' +
+      '<textarea id="dataJsonTextarea" class="std-textarea" placeholder=\'{"date": "2026-12-04", "slot": "午前", "genres": {"全体総括・相関": [...], "1F：為替・エネルギー": [...]}}\'></textarea>' +
       '<div class="form-row">' +
         '<button type="button" class="std-btn primary" style="flex:1;" onclick="handlePastedJsonSubmit()">貼り付けJSONを取り込む</button>' +
         '<button type="button" class="std-btn" onclick="document.getElementById(\'dataJsonTextarea\').value=\'\'">クリア</button>' +
@@ -3321,9 +3418,12 @@ function renderOverviewModal() {
     }
     body.innerHTML = navHeader + deck.items.map(function(it, idx) {
       const clipped = isArticleClipped(deck, it, idx);
-      const hc = it.health_check || {};
+      const hm = it.horizon_matrix || {};
+      const horizonStr = (hm.d1 && hm.y1)
+        ? ('1日:' + (hm.d1.val || '') + ' / 1年:' + (hm.y1.val || ''))
+        : (it.change_pct || '');
       return '<div class="overview-item" onclick="selectCardIndex(' + idx + '); closeOverviewModal();">' +
-        '<div class="overview-rank">' + (clipped ? "★ " : "") + escHtml(it.topic_label || ("#" + (idx + 1))) + (it.change_pct ? " (" + escHtml(it.change_pct) + ")" : "") + (hc.condition ? " ｜ " + escHtml(hc.condition) : "") + '</div>' +
+        '<div class="overview-rank">' + (clipped ? "★ " : "") + escHtml(it.topic_label || ("#" + (idx + 1))) + (horizonStr ? " (" + escHtml(horizonStr) + ")" : "") + '</div>' +
         '<div class="overview-title">' + escHtml(it.title || "") + '</div>' +
       '</div>';
     }).join("");
@@ -3455,7 +3555,7 @@ function openEntityModal(type, idx) {
         ? '<div class="popup-block"><div class="popup-block-label">相場でのポジション・力関係</div><div>' + escHtml(p.power_dynamics) + '</div></div>'
         : '') +
       (p.rumors_or_context
-        ? '<div class="popup-block rumor-box"><div class="popup-block-label">市場での思惑・文脈</div><div>' + escHtml(p.rumors_or_context) + '</div></div>'
+        ? '<div class="popup-block rumor-box"><div class="popup-block-label">市場での文脈・動向</div><div>' + escHtml(p.rumors_or_context) + '</div></div>'
         : '') +
       renderPopupCitation(p.source_label, p.source_url, p.fact_type || "出典");
   } else if (type === "org" && sList[idx]) {
