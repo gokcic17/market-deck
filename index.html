@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<title>Market Deep Study Deck (4-Horizon)</title>
+<title>Market Deep Study Deck (5-Horizon)</title>
 <style>
   :root {
     --bg-body: #f4f6f9;
@@ -472,18 +472,18 @@
     margin: 0 0 10px 0;
   }
 
-  /* 4-Horizon Matrix Strip (1日 / 1週間 / 1ヶ月 / 1年) */
+  /* 5-Horizon Matrix Strip (1日 / 1週間 / 1ヶ月 / 半年 / 1年) */
   .horizon-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 5px;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 4px;
     margin-bottom: 10px;
   }
   .horizon-box {
     background: var(--bg-sub);
     border: 1px solid var(--border);
-    border-radius: 9px;
-    padding: 6px 5px;
+    border-radius: 8px;
+    padding: 6px 3px;
     text-align: center;
     display: flex;
     flex-direction: column;
@@ -512,23 +512,73 @@
     color: var(--person-text);
   }
   .horizon-period {
-    font-size: 10px;
+    font-size: 9.5px;
     font-weight: 800;
     opacity: 0.85;
   }
   .horizon-val {
-    font-size: 12.5px;
+    font-size: 11.5px;
     font-weight: 900;
     line-height: 1.2;
     word-break: break-word;
   }
   .horizon-tag {
-    font-size: 9.5px;
+    font-size: 9px;
     font-weight: 800;
     opacity: 0.9;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+  }
+
+  /* 1-Year Range Meter */
+  .range-meter-box {
+    background: var(--bg-sub);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 10px;
+    margin-bottom: 10px;
+  }
+  .range-meter-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 10.5px;
+    font-weight: 800;
+    color: var(--text-muted);
+    margin-bottom: 5px;
+  }
+  .range-track {
+    position: relative;
+    height: 7px;
+    background: var(--border);
+    border-radius: 999px;
+    overflow: visible;
+    margin: 4px 0;
+  }
+  .range-fill {
+    height: 100%;
+    background: var(--primary);
+    border-radius: 999px;
+  }
+  .range-dot {
+    position: absolute;
+    top: 50%;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--primary);
+    border: 2px solid var(--bg-card);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+    transform: translate(-50%, -50%);
+  }
+  .range-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: var(--text-muted);
+    font-weight: 700;
+    margin-top: 3px;
   }
 
   /* Market Health / Vital Check Grid */
@@ -1482,7 +1532,7 @@
 
 <script>
 // ==========================================
-// 1. Storage & Domain Constants (Market Deck v3 - 4-Horizon Edition)
+// 1. Storage & Domain Constants (Market Deck v4 - 5-Horizon & Snapshot Compatible)
 // ==========================================
 const STORAGE_KEYS = {
   DECKS: "market_deck_v1_decks",
@@ -1609,9 +1659,9 @@ function normalizeGenreName(g) {
   const s = String(g || "全体総括・相関").trim();
   if (!s) return "全体総括・相関";
   if (s.indexOf("総括") !== -1 || s.indexOf("相関") !== -1 || s === "総合") return "全体総括・相関";
-  if (s.indexOf("為替") !== -1 || s.indexOf("エネルギー") !== -1) return "1F：為替・エネルギー";
-  if (s.indexOf("金属") !== -1 || s.indexOf("建材") !== -1 || s.indexOf("穀物") !== -1 || s.indexOf("食料") !== -1) return "1F：金属・建材・穀物";
-  if (s.indexOf("2F") !== -1 || s.indexOf("日本株") !== -1 || s.indexOf("国内") !== -1 || s.indexOf("セクター") !== -1) return "2F：日本株・国内産業";
+  if (s.indexOf("為替") !== -1 || s.indexOf("エネルギー") !== -1 || s === "base_energy") return "1F：為替・エネルギー";
+  if (s.indexOf("金属") !== -1 || s.indexOf("建材") !== -1 || s.indexOf("穀物") !== -1 || s.indexOf("食料") !== -1 || s === "metal_materials" || s === "food_agro") return "1F：金属・建材・穀物";
+  if (s.indexOf("2F") !== -1 || s.indexOf("日本株") !== -1 || s.indexOf("国内") !== -1 || s.indexOf("セクター") !== -1 || s === "jp_macro_finance" || s === "jp_infra_material" || s === "jp_life_tech") return "2F：日本株・国内産業";
   if (s.indexOf("政策") !== -1 || s.indexOf("是正") !== -1 || s.indexOf("家計") !== -1 || s.indexOf("アノマリー") !== -1 || s.indexOf("市場構造") !== -1) return "政策・家計・市場構造";
   return s;
 }
@@ -1901,7 +1951,7 @@ function renderGenreAndRankScrollers() {
     const clipped = isArticleClipped(deck, item, idx);
     const label = item.topic_label || item.short_title || (item.title ? item.title.slice(0, 12) : ("テーマ" + (idx + 1)));
     const hm = item.horizon_matrix || {};
-    const delta = (hm.d1 && hm.d1.val) ? hm.d1.val : (item.change_pct || "");
+    const delta = (hm.d1 && hm.d1.val) ? hm.d1.val : (typeof item.change_pct === "string" ? item.change_pct : "");
     const deltaHtml = delta ? (' <span class="chip-delta">' + escHtml(delta) + '</span>') : "";
     return '<button type="button" class="rank-chip ' + (isAct ? "active" : "") + '" onclick="selectCardIndex(' + idx + ')">' +
       (clipped ? '<span class="clip-star">★</span>' : '') + escHtml(label) + deltaHtml +
@@ -2037,7 +2087,7 @@ function openRandomArticle() {
 }
 
 // ==========================================
-// 4. Main Rendering (4-Horizon Market Deck)
+// 4. Main Rendering (5-Horizon Market Deck)
 // ==========================================
 function renderCitation(label, url, factType) {
   if (!label && !url && !factType) return "";
@@ -2054,40 +2104,78 @@ function getVitalPillClass(cond) {
   const s = String(cond || "");
   if (s.indexOf("高熱") !== -1 || s.indexOf("警報") !== -1 || s.indexOf("過熱") !== -1 || s.indexOf("異常") !== -1 || s.indexOf("高値圏") !== -1) return "vital-hot";
   if (s.indexOf("微熱") !== -1 || s.indexOf("警戒") !== -1 || s.indexOf("やや") !== -1) return "vital-warm";
-  if (s.indexOf("低体温") !== -1 || s.indexOf("不況") !== -1 || s.indexOf("売られ") !== -1 || s.indexOf("大特価") !== -1) return "vital-cold";
+  if (s.indexOf("低体温") !== -1 || s.indexOf("不況") !== -1 || s.indexOf("売られ") !== -1 || s.indexOf("大特価") !== -1 || s.indexOf("安値圏") !== -1) return "vital-cold";
   return "vital-normal";
 }
 
-function getHorizonBoxClass(badge) {
+function getHorizonBoxClass(badge, valStr) {
   const b = String(badge || "");
   if (b.indexOf("警報") !== -1) return "is-hot";
   if (b.indexOf("値上がり") !== -1) return "is-warm";
   if (b.indexOf("大特価") !== -1) return "is-cold";
   if (b.indexOf("値下がり") !== -1) return "is-cool";
+  const num = parseFloat(String(valStr || "").replace("%", ""));
+  if (!isNaN(num)) {
+    if (num >= 10) return "is-hot";
+    if (num >= 1.5) return "is-warm";
+    if (num <= -10) return "is-cold";
+    if (num <= -1.5) return "is-cool";
+  }
   return "";
 }
 
 function renderHorizonMatrix(hm) {
   if (!hm || typeof hm !== "object") return "";
   const periods = [
-    { key: "d1", label: "1日" },
-    { key: "w1", label: "1週間" },
-    { key: "m1", label: "1ヶ月" },
-    { key: "y1", label: "1年" }
+    { key: "d1", altKey: "1d", label: "1日" },
+    { key: "w1", altKey: "1w", label: "1週間" },
+    { key: "m1", altKey: "1m", label: "1ヶ月" },
+    { key: "m6", altKey: "6m", label: "半年" },
+    { key: "y1", altKey: "1y", label: "1年" }
   ];
-  const hasAny = periods.some(function(p) { return hm[p.key] && (hm[p.key].val || hm[p.key].badge); });
+  const hasAny = periods.some(function(p) {
+    const c = hm[p.key] || hm[p.altKey];
+    return c && (c.val !== undefined || c.badge !== undefined || typeof c === "number");
+  });
   if (!hasAny) return "";
 
   return '<div class="horizon-grid">' +
     periods.map(function(p) {
-      const cell = hm[p.key] || {};
-      const cls = getHorizonBoxClass(cell.badge);
+      const raw = hm[p.key] || hm[p.altKey] || {};
+      const valStr = typeof raw === "number"
+        ? ((raw > 0 ? "+" : "") + raw.toFixed(2) + "%")
+        : (raw.val || "—");
+      const badgeStr = typeof raw === "number"
+        ? inferBadgeFromPct(raw)
+        : (raw.badge || "安定");
+      const cls = getHorizonBoxClass(badgeStr, valStr);
       return '<div class="horizon-box ' + cls + '">' +
         '<span class="horizon-period">' + p.label + '</span>' +
-        '<span class="horizon-val">' + escHtml(cell.val || "—") + '</span>' +
-        '<span class="horizon-tag">' + escHtml(cell.badge || "安定") + '</span>' +
+        '<span class="horizon-val">' + escHtml(valStr) + '</span>' +
+        '<span class="horizon-tag">' + escHtml(badgeStr) + '</span>' +
       '</div>';
     }).join("") +
+  '</div>';
+}
+
+function renderRangeMeter(r1y, priceJpy, unitLabel) {
+  if (!r1y || typeof r1y !== "object" || r1y.min_jpy === undefined || r1y.max_jpy === undefined) return "";
+  const pos = Math.max(0, Math.min(1, Number(r1y.range_pos) || 0));
+  const pct = Math.round(pos * 100);
+  const u = unitLabel ? (" " + escHtml(unitLabel)) : "";
+  return '<div class="range-meter-box">' +
+    '<div class="range-meter-head">' +
+      '<span>1年レンジ内の現在位置（' + pct + '%水準）</span>' +
+      (priceJpy !== undefined ? '<span>現在：' + Number(priceJpy).toLocaleString() + u + '</span>' : '') +
+    '</div>' +
+    '<div class="range-track">' +
+      '<div class="range-fill" style="width:' + pct + '%;"></div>' +
+      '<div class="range-dot" style="left:' + pct + '%;"></div>' +
+    '</div>' +
+    '<div class="range-labels">' +
+      '<span>1年安値：' + Number(r1y.min_jpy).toLocaleString() + u + '</span>' +
+      '<span>1年高値：' + Number(r1y.max_jpy).toLocaleString() + u + '</span>' +
+    '</div>' +
   '</div>';
 }
 
@@ -2131,7 +2219,7 @@ function renderMain() {
         '<div class="empty-state-card">' +
           '<div class="empty-icon-wrap">' + ICONS.db + '</div>' +
           '<h2 class="empty-title">市況学習データがまだ登録されていません</h2>' +
-          '<p class="empty-desc">フッター右端の「JSON読込」タブから、4時間軸スクショ（1日・1週間・1ヶ月・1年）を元に生成したJSONを取り込むと即座に学習デッキが展開されます。</p>' +
+          '<p class="empty-desc">フッター右端の「JSON読込」タブから、5時間軸（1日・1週間・1ヶ月・半年・1年）対応JSONまたは元サイト出力スナップショットJSONを読み込むと即座に表示されます。</p>' +
           '<button type="button" class="empty-cta-btn" onclick="switchTab(\'data\')">' +
             ICONS.db + ' <span>JSONデータを読み込む</span>' +
           '</button>' +
@@ -2184,10 +2272,11 @@ function renderMain() {
     : (nextGenreInfo ? (nextGenreInfo.genre) : '次のカード');
 
   const horizonHtml = renderHorizonMatrix(item.horizon_matrix);
+  const rangeHtml = renderRangeMeter(item.range_1y, item.price_jpy, item.unit_label);
 
   // Health / Vital Check Box
   const hc = item.health_check || {};
-  const hasVital = hc.current_value || hc.healthy_range || hc.danger_line || hc.condition || item.change_pct;
+  const hasVital = hc.current_value || hc.healthy_range || hc.danger_line || hc.condition || (typeof item.change_pct === "string" && item.change_pct);
   const vitalHtml = hasVital
     ? '<div class="vital-grid">' +
         '<div class="vital-cell">' +
@@ -2231,6 +2320,7 @@ function renderMain() {
       '</div>' +
       '<h1 class="hero-title">' + escHtml(item.title || "") + '</h1>' +
       horizonHtml +
+      rangeHtml +
       vitalHtml +
       '<div class="legend-row">' +
         '<span><span class="hl-kw">黄</span>＝用語・指標</span>' +
@@ -2250,7 +2340,7 @@ function renderMain() {
   if (currentTab === "analysis") {
     if (Array.isArray(item.deep_analysis) && item.deep_analysis.length > 0) {
       bodyHtml += '<div class="section-card">' +
-        '<h2 class="section-title"><span class="section-title-left">' + ICONS.search + ' <span>価格変動の背景・需給メカニズム（短期vs長期）</span></span></h2>' +
+        '<h2 class="section-title"><span class="section-title-left">' + ICONS.search + ' <span>価格変動の背景・需給メカニズム（短期vs中長期）</span></span></h2>' +
         item.deep_analysis.map(function(a) {
           const txt = a.text || a.body || "";
           return '<div class="analysis-item">' +
@@ -2812,7 +2902,7 @@ function renderLookupTab(container) {
 }
 
 // ==========================================
-// 6. Tab 6: JSON Import, Batch/Deck Delete & PC Sync
+// 6. Tab 6: JSON Import (Study JSON + Raw 35-Item Snapshot JSON Auto-Adapter)
 // ==========================================
 function extractJsonFromText(rawText) {
   let text = String(rawText || "").replace(/^\uFEFF/, "").trim();
@@ -2837,6 +2927,97 @@ function extractJsonFromText(rawText) {
     }
     throw err;
   }
+}
+
+function inferBadgeFromPct(val) {
+  const n = Number(val);
+  if (isNaN(n)) return "安定";
+  if (n >= 10) return "高騰警報！";
+  if (n >= 1.2) return "値上がり";
+  if (n <= -10) return "大特価！";
+  if (n <= -1.2) return "値下がり";
+  return "安定";
+}
+
+function convertRawSnapshotToDecks(snap, hint) {
+  // Directly supports `market_supermarket_main35_snapshot_v1` JSON exported from the site
+  const meta = snap.market_meta || {};
+  const dateStr = String(meta.latest_business_date || (snap.exported_at || "").slice(0, 10) || new Date().toISOString().slice(0, 10));
+  const slotStr = "スナップショット";
+  const nowTs = Date.now();
+  const baseId = dateStr + "_snap_" + nowTs + "_" + (hint || 0);
+  const shelves = snap.shelves || {};
+  const grouped = new Map();
+
+  Object.keys(shelves).forEach(function(zoneKey) {
+    const shelf = shelves[zoneKey] || {};
+    const genreName = normalizeGenreName(zoneKey);
+    if (!grouped.has(genreName)) grouped.set(genreName, []);
+    const list = Array.isArray(shelf.items) ? shelf.items : [];
+    list.forEach(function(it) {
+      const cp = it.change_pct || {};
+      const fmt = function(k) {
+        if (cp[k] === undefined || cp[k] === null) return { val: "—", badge: "安定" };
+        const num = Number(cp[k]);
+        return {
+          val: (num > 0 ? "+" : "") + num.toFixed(2) + "%",
+          badge: inferBadgeFromPct(num)
+        };
+      };
+      const r1y = it.range_1y || null;
+      const posPct = r1y && r1y.range_pos !== undefined ? Math.round(Number(r1y.range_pos) * 100) : null;
+      let condLabel = "標準レンジ";
+      if (posPct !== null) {
+        if (posPct >= 80) condLabel = "高値圏・過熱警戒";
+        else if (posPct >= 60) condLabel = "やや割高・警戒";
+        else if (posPct <= 20) condLabel = "安値圏・調整中";
+      }
+      grouped.get(genreName).push({
+        topic_label: it.short_name || it.name || it.id,
+        floor_tag: (it.floor || shelf.floor || "") + " " + (shelf.shelf_name || ""),
+        importance_tag: it.category || "基準指標",
+        alert_badge: inferBadgeFromPct(cp["1d"]),
+        title: (it.name || it.short_name) + "（現在：" + Number(it.price_jpy || 0).toLocaleString() + " " + (it.unit_label || "") + "）",
+        price_jpy: it.price_jpy,
+        unit_label: it.unit_label,
+        range_1y: r1y,
+        horizon_matrix: {
+          d1: fmt("1d"),
+          w1: fmt("1w"),
+          m1: fmt("1m"),
+          m6: fmt("6m"),
+          y1: fmt("1y")
+        },
+        health_check: {
+          current_value: Number(it.price_jpy || 0).toLocaleString() + " " + (it.unit_label || "") + (it.raw_unit_label && it.raw_unit_label !== it.unit_label ? " (" + it.price_raw + " " + it.raw_unit_label + ")" : ""),
+          healthy_range: r1y ? (Number(r1y.min_jpy).toLocaleString() + " 〜 " + Number(r1y.max_jpy).toLocaleString() + " " + (it.unit_label || "")) : "1年レンジ参照",
+          danger_line: r1y ? ("1年高値 " + Number(r1y.max_jpy).toLocaleString() + " / 安値 " + Number(r1y.min_jpy).toLocaleString()) : "—",
+          condition: condLabel
+        },
+        summary: (shelf.economic_role ? "【売り場役割】" + shelf.economic_role + "。" : "") +
+          (it.name || "") + "の最新値（" + (it.latest_date || dateStr) + "時点）は " + Number(it.price_jpy || 0).toLocaleString() + " " + (it.unit_label || "") +
+          (posPct !== null ? " で、過去1年レンジの下から " + posPct + "% の位置にあります。" : " です。") +
+          " 詳細な行間解説・波及・家計対応を生成する場合は、このスナップショットJSONをプロンプト（market_json_prompt-v3.md）に入力して学習用JSONを作成してください。"
+      });
+    });
+  });
+
+  const decks = [];
+  grouped.forEach(function(items, normG) {
+    if (items.length === 0) return;
+    decks.push({
+      batch_id: baseId,
+      deck_id: baseId + "__" + normG,
+      imported_at: nowTs,
+      date: dateStr,
+      slot: slotStr,
+      genre: normG,
+      title: dateStr + " 市況スナップショット [" + normG + "]",
+      items: items,
+      _wasMerged: false
+    });
+  });
+  return decks;
 }
 
 function findAutoMergeBatchId(dateStr, slotStr, incomingGenres) {
@@ -2864,6 +3045,12 @@ function findAutoMergeBatchId(dateStr, slotStr, incomingGenres) {
 
 function expandObjectToDecks(obj, hint, allowAutoMerge) {
   if (!obj || typeof obj !== "object") return [];
+
+  // Raw 35-item snapshot JSON exported directly from the site
+  if (obj.shelves && typeof obj.shelves === "object") {
+    return convertRawSnapshotToDecks(obj, hint);
+  }
+
   const today = new Date().toISOString().slice(0, 10);
   const dateStr = String(obj.date || today);
   const slotStr = String(obj.slot || "");
@@ -3046,7 +3233,7 @@ function ingestPayload(payload) {
     return;
   }
 
-  throw new Error("対応していないJSON構造です（items配列またはgenresオブジェクトを含むJSONを指定してください）");
+  throw new Error("対応していないJSON構造です（items配列・genres・またはshelvesを含むJSONを指定してください）");
 }
 
 function handleJsonFileUpload(event) {
@@ -3161,7 +3348,7 @@ function handleArmOrWipeAllDecks() {
 
 function exportFullBackup() {
   const payload = {
-    backup_version: 2,
+    backup_version: 3,
     exported_at: new Date().toISOString(),
     decks: allDecks,
     clips: clippedArticles,
@@ -3209,8 +3396,8 @@ function renderDataTab(container) {
       ? '<div style="background:var(--win-bg);color:var(--win-text);border:1px solid #16a34a;border-radius:10px;padding:9px 12px;margin-bottom:10px;font-size:12px;font-weight:700;">' + escHtml(lastImportBanner) + '</div>'
       : '') +
     '<div class="section-card">' +
-      '<h2 class="section-title"><span class="section-title-left">' + ICONS.db + ' <span>市況JSON読み込み（4時間軸対応・2段階自動統合）</span></span></h2>' +
-      '<p style="font-size:12px;color:var(--text-muted);margin:0 0 10px 0;">同じ日付・時間帯の後半カテゴリJSON（金属・穀物／2F日本株／政策・家計）を読み込むと、自動的に同じ回へ統合されます。</p>' +
+      '<h2 class="section-title"><span class="section-title-left">' + ICONS.db + ' <span>市況JSON読み込み（5時間軸対応・スナップショット直接読込可）</span></span></h2>' +
+      '<p style="font-size:12px;color:var(--text-muted);margin:0 0 10px 0;">学習デッキ用JSON（第1弾・第2弾の自動統合対応）および、元サイト出力のスナップショットJSON（main35_5periods）の両方をそのまま読み込めます。</p>' +
       '<div class="form-row">' +
         '<label class="std-btn primary" style="cursor:pointer;">JSONファイル選択<input type="file" accept=".json,application/json,text/plain" multiple style="display:none;" onchange="handleJsonFileUpload(event)"></label>' +
         '<button type="button" class="std-btn" onclick="exportFullBackup()">PC連携出力 (' + allDecks.length + '件 / ★' + clippedArticles.length + ')</button>' +
@@ -3420,8 +3607,8 @@ function renderOverviewModal() {
       const clipped = isArticleClipped(deck, it, idx);
       const hm = it.horizon_matrix || {};
       const horizonStr = (hm.d1 && hm.y1)
-        ? ('1日:' + (hm.d1.val || '') + ' / 1年:' + (hm.y1.val || ''))
-        : (it.change_pct || '');
+        ? ('1日:' + (hm.d1.val || '') + (hm.m6 ? ' / 半年:' + (hm.m6.val || '') : '') + ' / 1年:' + (hm.y1.val || ''))
+        : (typeof it.change_pct === "string" ? it.change_pct : '');
       return '<div class="overview-item" onclick="selectCardIndex(' + idx + '); closeOverviewModal();">' +
         '<div class="overview-rank">' + (clipped ? "★ " : "") + escHtml(it.topic_label || ("#" + (idx + 1))) + (horizonStr ? " (" + escHtml(horizonStr) + ")" : "") + '</div>' +
         '<div class="overview-title">' + escHtml(it.title || "") + '</div>' +
